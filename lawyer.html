@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Asesoría Legal y Contable | Usera, Madrid</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --primary-color: #004d40; /* Verde oscuro (profesional) */
+            --secondary-color: #ffc107; /* Amarillo/Dorado (para resalte) */
+            --text-color: #333;
+            --bg-light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: white;
+        }
+
+        /* --- CABECERA Y CONTACTO --- */
+        .header-top {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-area img {
+            height: 50px; /* Espacio para el logo */
+            margin-right: 15px;
+            background-color: var(--secondary-color); /* Para visualizar el espacio */
+            border-radius: 5px;
+        }
+
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Selector de Idioma */
+        .language-selector {
+            margin-left: 20px;
+        }
+        .language-selector select {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: #fff;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* --- MENÚ PRINCIPAL --- */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .nav-list {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            list-style: none;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .nav-list a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .nav-list a:hover {
+            background-color: var(--bg-light);
+        }
+
+        /* --- SECCIONES DE CONTENIDO --- */
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Cards de Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-top: 0;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card li::before {
+            content: "✓";
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* Banner de Especialización */
+        .banner {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .banner p {
+            font-size: 1.3rem;
+        }
+        .banner strong {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Adaptación para móvil */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-info {
+                margin-top: 10px;
+            }
+            .nav-list {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .nav-list a {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-top">
+    <div class="header-content">
+        <div class="logo-area">
+            <img src="logo.png" alt="Logo de la Asesoría">
+            <span class="brand-name" data-lang-key="brandName">Asesoría Integral Usera</span>
+        </div>
+
+        <div class="contact-info">
+            <a href="tel:+34123456789" data-lang-key="phone">📞 Teléfono: +34 123 456 789</a>
+            <a href="mailto:info@asesoriausera.com">📧 Email: info@asesoriausera.com</a>
+            <div class="language-selector">
+                <select id="language-switcher">
+                    <option value="es">Español</option>
+                    <option value="zh">中文 (Chino)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <ul class="nav-list">
+        <li><a href="#contabilidad" data-lang-key="navContabilidad">Contabilidad y Asesoría</a></li>
+        <li><a href="#extranjeria" data-lang-key="navExtranjeria">Extranjería</a></li>
+        <li><a href="#abogados" data-lang-key="navAbogados">Buffete de Abogados</a></li>
+        <li><a href="#contacto" data-lang-key="navContacto">Contacto</a></li>
+    </ul>
+</nav>
+
+<section class="banner">
+    <h1 data-lang-key="heroTitle">Tu Asesoría de Confianza en Usera, Madrid.</h1>
+    <p data-lang-key="heroSubtitle">Especialistas en la comunidad local. Servicio disponible en <strong>Español</strong> y <strong>中文 (Chino)</strong>.</p>
+</section>
+
+<section id="contabilidad" class="section">
+    <div class="section-header">
+        <h2 data-lang-key="contabilidadTitle">Contabilidad y Asesoría para Negocios</h2>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <h3 data-lang-key="contabilidadAutonomosTitle">Autónomos y Comercios</h3>
+            <p data-lang-key="contabilidadAutonomosDesc">
+                Especializados en la gestión integral de autónomos y pequeños comercios.
+                Te acompañamos en todos los trámites y procesos para el correcto funcionamiento de tu actividad.
+            </p>
+            <ul>
+                <li data-lang-key="contabilidadLi1">Gestión de impuestos (IVA, IRPF)</li>
+                <li data-lang-key="contabilidadLi2">Facturación y contabilidad diaria</li>
+                <li data-lang-key="contabilidadLi3">Altas y Bajas de autónomos</li>
+            </ul>
+        </div>
+        <div class="service-card">
+            <h3 data-lang-key="contabilidadPymesTitle">Constitución y Pymes</h3>
+            <p data-lang-key="contabilidadPymesDesc">
+                Todo el apoyo necesario para la apertura y correcto funcionamiento de tu negocio.
+                Desde la constitución legal hasta la gestión contable y fiscal.
+            </p>
+            <ul>
+                <li data-lang-key="contabilidadLi4">Asesoramiento fiscal y tributario</li>
+                <li data-lang-key="contabilidadLi5">Declaración de la Renta y Sociedades</li>
+                <li data-lang-key="contabilidadLi6">Asesoría laboral y nóminas</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="extranjeria" class="section bg-light">
+    <div class="section-header">
+        <h2 data-lang-key="extranjeriaTitle">Extranjería y Nacionalidad</h2>
+    </div>
+    <div class="services-grid">
+        <div class="service-card" style="border-left-color: var(--secondary-color);">
+            <h3 data-lang-key="extranjeriaTramitesTitle">Trámites y Permisos</h3>
+            <p data-lang-key="extranjeriaTramitesDesc">
+                Te ofrecemos un servicio de asesoramiento, preparación y gestión de todos los trámites relacionados con tus permisos de residencia. Sin preocupaciones.
+            </p>
+            <ul>
+                <li data-lang-key="extranjeriaLi1">Permisos de residencia y trabajo</li>
+                <li data-lang-key="extranjeriaLi2">Renovaciones y reagrupación familiar</li>
+                <li data-lang-key="extranjeriaLi3">Recursos y apelaciones</li>
+            </ul>
+        </div>
+        <div class="service-card" style="border-left-color: var(--secondary-color);">
+            <h3 data-lang-key="extranjeriaNacionalidadTitle">Nacionalización y Certificaciones</h3>
+            <p data-lang-key="extranjeriaNacionalidadDesc">
+                Gestión completa del proceso de nacionalización, servicios de certificaciones, y gestiones notariales para asegurar la validez legal de tus documentos.
+            </p>
+            <ul>
+                <li data-lang-key="extranjeriaLi4">Asesoramiento en proceso de Nacionalidad</li>
+                <li data-lang-key="extranjeriaLi5">Gestión notarial y legalización</li>
+                <li data-lang-key="extranjeriaLi6">Certificados y apostillas</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="abogados" class="section">
+    <div class="section-header">
+        <h2 data-lang-key="abogadosTitle">Buffete de Abogados: Tu Protección Jurídica</h2>
+    </div>
+    <p style="text-align: center; font-style: italic;" data-lang-key="abogadosGeneralDesc">
+        Para cualquier asunto legal, cuenta con un abogado de confianza. Te guiamos con orientación jurídica experta y brindamos la protección necesaria en los momentos delicados.
+    </p>
+    <div class="services-grid">
+        <div class="service-card">
+            <h3 data-lang-key="abogadosCivilTitle">Derecho Civil y Familia</h3>
+            <ul>
+                <li data-lang-key="abogadosLi1">Matrimonios, Divorcios, Herencias</li>
+                <li data-lang-key="abogadosLi2">Contratos y reclamaciones de cantidad</li>
+            </ul>
+        </div>
+        <div class="service-card">
+            <h3 data-lang-key="abogadosAdminTitle">Administrativo y Laboral</h3>
+            <ul>
+                <li data-lang-key="abogadosLi3">Derecho laboral, despidos, indemnizaciones</li>
+                <li data-lang-key="abogadosLi4">Trámites con la Administración Pública</li>
+            </ul>
+        </div>
+        <div class="service-card">
+            <h3 data-lang-key="abogadosFiscalTitle">Fiscal y Tributario</h3>
+            <ul>
+                <li data-lang-key="abogadosLi5">Inspecciones y recursos tributarios</li>
+                <li data-lang-key="abogadosLi6">Optimización de carga fiscal</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<footer id="contacto">
+    <p data-lang-key="footerText1">Asesoría Integral Usera. Expertos Legales y Contables.</p>
+    <p data-lang-key="footerText2">© 2024 Todos los derechos reservados.</p>
+</footer>
+
+<script>
+    // 1. DICCIONARIO DE TRADUCCIONES
+    const translations = {
+        'es': {
+            'page-title': 'Asesoría Legal y Contable | Usera, Madrid',
+            'brandName': 'Asesoría Integral Usera',
+            'phone': '📞 Teléfono: +34 123 456 789',
+            'navContabilidad': 'Contabilidad y Asesoría',
+            'navExtranjeria': 'Extranjería',
+            'navAbogados': 'Buffete de Abogados',
+            'navContacto': 'Contacto',
+            'heroTitle': 'Tu Asesoría de Confianza en Usera, Madrid.',
+            'heroSubtitle': 'Especialistas en la comunidad local. Servicio disponible en Español y 中文 (Chino).',
+
+            'contabilidadTitle': 'Contabilidad y Asesoría para Negocios',
+            'contabilidadAutonomosTitle': 'Autónomos y Comercios',
+            'contabilidadAutonomosDesc': 'Especializados en la gestión integral de autónomos y pequeños comercios. Te acompañamos en todos los trámites y procesos para el correcto funcionamiento de tu actividad.',
+            'contabilidadLi1': 'Gestión de impuestos (IVA, IRPF)',
+            'contabilidadLi2': 'Facturación y contabilidad diaria',
+            'contabilidadLi3': 'Altas y Bajas de autónomos',
+            'contabilidadPymesTitle': 'Constitución y Pymes',
+            'contabilidadPymesDesc': 'Todo el apoyo necesario para la apertura y correcto funcionamiento de tu negocio. Desde la constitución legal hasta la gestión contable y fiscal.',
+            'contabilidadLi4': 'Asesoramiento fiscal y tributario',
+            'contabilidadLi5': 'Declaración de la Renta y Sociedades',
+            'contabilidadLi6': 'Asesoría laboral y nóminas',
+
+            'extranjeriaTitle': 'Extranjería y Nacionalidad',
+            'extranjeriaTramitesTitle': 'Trámites y Permisos',
+            'extranjeriaTramitesDesc': 'Te ofrecemos un servicio de asesoramiento, preparación y gestión de todos los trámites relacionados con tus permisos de residencia. Sin preocupaciones.',
+            'extranjeriaLi1': 'Permisos de residencia y trabajo',
+            'extranjeriaLi2': 'Renovaciones y reagrupación familiar',
+            'extranjeriaLi3': 'Recursos y apelaciones',
+            'extranjeriaNacionalidadTitle': 'Nacionalización y Certificaciones',
+            'extranjeriaNacionalidadDesc': 'Gestión completa del proceso de nacionalización, servicios de certificaciones, y gestiones notariales para asegurar la validez legal de tus documentos.',
+            'extranjeriaLi4': 'Asesoramiento en proceso de Nacionalidad',
+            'extranjeriaLi5': 'Gestión notarial y legalización',
+            'extranjeriaLi6': 'Certificados y apostillas',
+
+            'abogadosTitle': 'Buffete de Abogados: Tu Protección Jurídica',
+            'abogadosGeneralDesc': 'Para cualquier asunto legal, cuenta con un abogado de confianza. Te guiamos con orientación jurídica experta y brindamos la protección necesaria en los momentos delicados.',
+            'abogadosCivilTitle': 'Derecho Civil y Familia',
+            'abogadosLi1': 'Matrimonios, Divorcios, Herencias',
+            'abogadosLi2': 'Contratos y reclamaciones de cantidad',
+            'abogadosAdminTitle': 'Administrativo y Laboral',
+            'abogadosLi3': 'Derecho laboral, despidos, indemnizaciones',
+            'abogadosLi4': 'Trámites con la Administración Pública',
+            'abogadosFiscalTitle': 'Fiscal y Tributario',
+            'abogadosLi5': 'Inspecciones y recursos tributarios',
+            'abogadosLi6': 'Optimización de carga fiscal',
+
+            'footerText1': 'Asesoría Integral Usera. Expertos Legales y Contables.',
+            'footerText2': '© 2024 Todos los derechos reservados.'
+        },
+        'zh': {
+            'page-title': '法律和会计咨询 | 马德里 Usera',
+            'brandName': 'Usera 综合咨询',
+            'phone': '📞 电话: +34 123 456 789',
+            'navContabilidad': '会计和咨询',
+            'navExtranjeria': '移民居留',
+            'navAbogados': '律师事务所',
+            'navContacto': '联系我们',
+            'heroTitle': '您在马德里 Usera 值得信赖的顾问。',
+            'heroSubtitle': '服务本地社区的专家。提供 <strong>西班牙语</strong> 和 <strong>中文</strong> 服务。',
+
+            'contabilidadTitle': '商业会计和咨询',
+            'contabilidadAutonomosTitle': '个体户和商业',
+            'contabilidadAutonomosDesc': '专业为个体户和小型企业提供综合管理。 我们将全程陪伴您，确保您的业务顺利运作。',
+            'contabilidadLi1': '税务管理 (IVA, IRPF)',
+            'contabilidadLi2': '日常发票和会计',
+            'contabilidadLi3': '个体户注册和注销',
+            'contabilidadPymesTitle': '公司成立和中小企业',
+            'contabilidadPymesDesc': '为您企业的开业和正常运营提供一切必要的支持。从法律注册到会计和税务管理。',
+            'contabilidadLi4': '税务和财政咨询',
+            'contabilidadLi5': '所得税和公司税申报',
+            'contabilidadLi6': '劳务和工资咨询',
+
+            'extranjeriaTitle': '移民居留和国籍',
+            'extranjeriaTramitesTitle': '手续和居留许可',
+            'extranjeriaTramitesDesc': '我们提供咨询、准备和管理所有与您的居留许可相关的手续。让您无后顾之忧。',
+            'extranjeriaLi1': '居留和工作许可',
+            'extranjeriaLi2': '居留更新和家庭团聚',
+            'extranjeriaLi3': '上诉和申诉',
+            'extranjeriaNacionalidadTitle': '入籍和公证服务',
+            'extranjeriaNacionalidadDesc': '完整的入籍程序管理，公证服务，以及认证服务，确保您文件的法律效力。',
+            'extranjeriaLi4': '入籍程序咨询',
+            'extranjeriaLi5': '公证管理和合法化',
+            'extranjeriaLi6': '证书和海牙认证',
+
+            'abogadosTitle': '律师事务所：您的法律保护',
+            'abogadosGeneralDesc': '无论您遇到任何法律问题，都可以信赖我们的律师。 我们会根据您的需求提供专家法律指导，并在关键时刻提供必要的保护。',
+            'abogadosCivilTitle': '民事和家庭法',
+            'abogadosLi1': '婚姻, 离婚, 遗产',
+            'abogadosLi2': '合同和索赔',
+            'abogadosAdminTitle': '行政法和劳工法',
+            'abogadosLi3': '劳工法, 解雇, 赔偿',
+            'abogadosLi4': '公共行政部门的手续',
+            'abogadosFiscalTitle': '税务和财政法',
+            'abogadosLi5': '税务检查和上诉',
+            'abogadosLi6': '税务负担优化',
+
+            'footerText1': 'Usera 综合咨询. 法律和会计专家。',
+            'footerText2': '© 2024 版权所有。'
+        }
+    };
+
+    // 2. FUNCIÓN PARA CAMBIAR EL IDIOMA
+    function setLanguage(lang) {
+        // Guardar en localStorage
+        localStorage.setItem('userLanguage', lang);
+
+        // Actualizar el atributo lang de la página
+        document.documentElement.lang = lang;
+
+        // Actualizar todos los textos
+        const elements = document.querySelectorAll('[data-lang-key]');
+        elements.forEach(element => {
+            const key = element.getAttribute('data-lang-key');
+            if (translations[lang] && translations[lang][key]) {
+                element.innerHTML = translations[lang][key];
+            }
+        });
+
+        // Actualizar título de la página
+        const pageTitleElement = document.getElementById('page-title');
+        if (pageTitleElement && translations[lang]['page-title']) {
+            pageTitleElement.textContent = translations[lang]['page-title'];
+        }
+
+        // Actualizar selector
+        document.getElementById('language-switcher').value = lang;
+    }
+
+    // 3. FUNCIÓN DE INICIALIZACIÓN
+    function initializeLanguage() {
+        let userLang = localStorage.getItem('userLanguage');
+
+        if (!userLang) {
+            // Si no hay preferencia, usar el idioma del navegador
+            const browserLang = navigator.language || navigator.userLanguage;
+
+            // Si el idioma del navegador es chino (zh-CN, zh-TW, etc.), usar 'zh'
+            if (browserLang.toLowerCase().includes('zh')) {
+                userLang = 'zh';
+            } else {
+                // Por defecto, español
+                userLang = 'es';
+            }
+        }
+
+        setLanguage(userLang);
+    }
+
+    // 4. EVENT LISTENER para el selector
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeLanguage();
+
+        document.getElementById('language-switcher').addEventListener('change', (event) => {
+            setLanguage(event.target.value);
+        });
+    });
+</script>
+</body>
+</html>

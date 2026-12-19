@@ -1,0 +1,9 @@
+{
+  "name": "comparador-luz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test calc.test.js",
+    "update-offers": "node scripts/update-offers.mjs"
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "updatedAt": "2026-12-19T17:54:54.587Z",
+  "source": "CNMC comparador de ofertas (comparador.cnmc.gob.es)",
+  "postalCode": "28001",
+  "electricityProfile": {
+    "tariff": "2.0TD",
+    "kw": [
+      4.5,
+      4.5
+    ],
+    "kwhYear": [
+      2172,
+      1668,
+      2052
+    ]
+  },
+  "gasProfile": {
+    "tariff": "RL.2",
+    "kwhYear": 8000
+  },
+  "electricity": {
+    "pvpc": {
+      "id": 100,
+      "company": "Comercializadora de referencia",
+      "name": "PVPC 18/12/2026 - 18/12/2027",
+      "type": "COR",
+      "annual": 1894.35,
+      "annualSecondYear": 1882.89,
+      "permanence": false,
+      "extras": false,
+      "green": false,
+      "big": false,
+      "prices": {
+        "approx": false,
+        "power": [
+          0.084419,
+          0.001982
+        ],
+        "energy": [
+          0.289158,
+          0.210046,
+          0.170962
+        ],
+        "singlePrice": false
+      }
+    },
+    "single": [
+      {
+        "id": 7212,
+        "company": "ENI PLENITUDE IBERIA, S.L.",
+        "name": "Tarifa Fácil Plus 36 Meses",
+        "type": "TE",
+        "annual": 1156.17,
+        "annualSecondYear": 1156.17,
+        "permanence": false,
+        "extras": false,
+        "green": true,
+        "big": false,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.112487,
+            0.112487
+          ],
+          "energy": [
+            0.089986,
+            0.089986,
+            0.089986
+          ],
+          "singlePrice": true
+        }
+      },
+      {
+        "id": 7239,
+        "company": "NUMINARION, S.L.",
+        "name": "Tarifa Honesta Premium Plus",
+        "type": "TE",
+        "annual": 1182.04,
+        "annualSecondYear": 1182.04,
+        "permanence": true,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.094996,
+            0.094996
+          ],
+          "energy": [
+            0.103203,
+            0.103203,
+            0.103203
+          ],
+          "singlePrice": true
+        }
+      },
+      {
+        "id": 7133,
+        "company": "ELECTRICIDAD ELEIA S.L.",
+        "name": "BALANCE OF ENERGY 3",
+        "type": "TE",
+        "annual": 1386.24,
+        "annualSecondYear": 1800.54,
+        "permanence": true,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.094888,
+            0.094888
+          ],
+          "energy": [
+            0.129,
+            0.129,
+            0.129
+          ],
+          "singlePrice": true
+        }
+      },
+      {
+        "id": 7244,
+        "company": "NUMINARION, S.L.",
+        "name": "Tarifa Honesta Empresas 2.0TD",
+        "type": "TE",
+        "annual": 1398.66,
+        "annualSecondYear": 1398.66,
+        "permanence": true,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.145014,
+            0.072981
+          ],
+          "energy": [
+            0.124306,
+            0.124306,
+            0.124306
+          ],
+          "singlePrice": true
+        }
+      },
+      {
+        "id": 7137,
+        "company": "CIDE HCENERGÍA S.A",
+        "name": "Plan Estrella Dúo",
+        "type": "TE",
+        "annual": 1424.28,
+        "annualSecondYear": 1474.99,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "approx": true,
+          "power": [
+            0.105293,
+            0.080736
+          ],
+          "energy": [
+            0.141863,
+            0.141863,
+            0.141863
+          ],
+          "singlePrice": true
+        }
+      },
+      {
+        "id": 6185,
+        "company": "NATURGY CLIENTES, S.A.U.",
+        "name": "Por Uso Luz",
+        "type": "TE",
+        "annual": 1517.93,
+        "annualSecondYear": 1517.93,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.123021,
+            0.061543
+          ],
+          "energy": [
+            0.147995,
+            0.147995,
+            0.147995
+          ],
+          "singlePrice": true
+        }
+      },
+      {
+        "id": 7093,
+        "company": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+        "name": "Tarifa Sin Horarios con mantenimiento luz",
+        "type": "TE",
+        "annual": 1602.19,
+        "annualSecondYear": 1609.98,
+        "permanence": false,
+        "extras": true,
+        "green": false,
+        "big": true,
+        "prices": {
+          "approx": true,
+          "power": [
+            0.099713,
+            0.099713
+          ],
+          "energy": [
+            0.14989,
+            0.14989,
+            0.145723
+          ],
+          "singlePrice": true
+        }
+      },
+      {
+        "id": 7092,
+        "company": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+        "name": "Tarifa Sin Horarios",
+        "type": "TE",
+        "annual": 1675.61,
+        "annualSecondYear": 1675.61,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.099735,
+            0.099735
+          ],
+          "energy": [
+            0.164908,
+            0.164908,
+            0.164908
+          ],
+          "singlePrice": true
+        }
+      }
+    ],
+    "periods": [
+      {
+        "id": 6952,
+        "company": "ENDESA ENERGÍA S.A.U.",
+        "name": "Conecta 3 Periodos",
+        "type": "TE",
+        "annual": 1463.04,
+        "annualSecondYear": 1588.84,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.073627,
+            0.073627
+          ],
+          "energy": [
+            0.202404,
+            0.134008,
+            0.110601
+          ],
+          "singlePrice": false
+        }
+      },
+      {
+        "id": 7207,
+        "company": "IBERDROLA CLIENTES, S.A.U.",
+        "name": "2.0TD Plan Online 3 Precios (0-10kW)",
+        "type": "TE",
+        "annual": 1494.56,
+        "annualSecondYear": 1494.56,
+        "permanence": false,
+        "extras": false,
+        "green": true,
+        "big": true,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.090386,
+            0.030114
+          ],
+          "energy": [
+            0.208945,
+            0.153947,
+            0.120941
+          ],
+          "singlePrice": false
+        }
+      },
+      {
+        "id": 7023,
+        "company": "niba",
+        "name": "niba Tres",
+        "type": "TE",
+        "annual": 1571.8,
+        "annualSecondYear": 1635.4,
+        "permanence": false,
+        "extras": false,
+        "green": true,
+        "big": false,
+        "prices": {
+          "approx": true,
+          "power": [
+            0.096999,
+            0.096999
+          ],
+          "energy": [
+            0.217004,
+            0.167007,
+            0.096999
+          ],
+          "singlePrice": false
+        }
+      },
+      {
+        "id": 4783,
+        "company": "TELECOR S.A. UNIPERSONAL",
+        "name": "Benefíciate +",
+        "type": "TE",
+        "annual": 1595.32,
+        "annualSecondYear": 1671.63,
+        "permanence": false,
+        "extras": false,
+        "green": true,
+        "big": false,
+        "prices": {
+          "approx": true,
+          "power": [
+            0.137367,
+            0.089438
+          ],
+          "energy": [
+            0.208293,
+            0.152988,
+            0.105239
+          ],
+          "singlePrice": false
+        }
+      },
+      {
+        "id": 6186,
+        "company": "NATURGY CLIENTES, S.A.U.",
+        "name": "Noche Luz",
+        "type": "TE",
+        "annual": 1605.77,
+        "annualSecondYear": 1605.77,
+        "permanence": false,
+        "extras": false,
+        "green": true,
+        "big": true,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.123021,
+            0.061564
+          ],
+          "energy": [
+            0.217995,
+            0.144992,
+            0.109996
+          ],
+          "singlePrice": false
+        }
+      },
+      {
+        "id": 7094,
+        "company": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+        "name": "Tarifa 10 horas con descuento",
+        "type": "FFF",
+        "annual": 1683.58,
+        "annualSecondYear": 1683.58,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "approx": true,
+          "power": [
+            0.19947,
+            0
+          ],
+          "energy": [
+            0.114957,
+            0.153979,
+            0.194384
+          ],
+          "singlePrice": false
+        }
+      },
+      {
+        "id": 7096,
+        "company": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+        "name": "Tarifa Discriminación Horaria",
+        "type": "TE",
+        "annual": 1717.66,
+        "annualSecondYear": 1717.66,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.129871,
+            0.069578
+          ],
+          "energy": [
+            0.199896,
+            0.1699,
+            0.139905
+          ],
+          "singlePrice": false
+        }
+      }
+    ],
+    "count": 73
+  },
+  "gas": {
+    "tur": {
+      "id": 181,
+      "company": "Comercializadora de último recurso",
+      "name": "TUR de gas",
+      "type": "CTUR",
+      "annual": 629.42,
+      "annualSecondYear": 629.42,
+      "permanence": false,
+      "extras": false,
+      "green": false,
+      "big": false,
+      "prices": {
+        "perKwh": 0.050429,
+        "fixedPerYear": 98.03
+      }
+    },
+    "offers": [
+      {
+        "id": 5043,
+        "company": "ENERGIA NUFRI SL",
+        "name": "Energia Nufri - GAS FIJA RL2",
+        "type": "TE",
+        "annual": 957.67,
+        "annualSecondYear": 957.67,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "perKwh": 0.083156,
+          "fixedPerYear": 107.5
+        }
+      },
+      {
+        "id": 4644,
+        "company": "ADELFAS ENERGIA SL",
+        "name": "Gas a precio de coste RL.2",
+        "type": "TE",
+        "annual": 960.72,
+        "annualSecondYear": 960.72,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "perKwh": 0.07461,
+          "fixedPerYear": 178.38
+        }
+      },
+      {
+        "id": 5553,
+        "company": "ENI PLENITUDE IBERIA, S.L.",
+        "name": "Tarifa Fácil Plus Gas",
+        "type": "TE",
+        "annual": 1002.38,
+        "annualSecondYear": 1002.38,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "perKwh": 0.08785,
+          "fixedPerYear": 106.89
+        }
+      },
+      {
+        "id": 4345,
+        "company": "DOMESTICA GAS Y ELECTRICIDAD SLU",
+        "name": "RL.2 - GAS",
+        "type": "TE",
+        "annual": 1050.45,
+        "annualSecondYear": 1050.45,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "perKwh": 0.092867,
+          "fixedPerYear": 106.49
+        }
+      },
+      {
+        "id": 6137,
+        "company": "ELECTRICIDAD ELEIA S.L.",
+        "name": "TU DECIDES 3 GAS RL.2",
+        "type": "TE",
+        "annual": 1105.48,
+        "annualSecondYear": 1347.17,
+        "permanence": true,
+        "extras": false,
+        "green": false,
+        "big": false,
+        "prices": {
+          "perKwh": 0.099867,
+          "fixedPerYear": 95.97
+        }
+      },
+      {
+        "id": 6188,
+        "company": "NATURGY CLIENTES, S.A.U.",
+        "name": "Tarifa Por Uso Gas RL2",
+        "type": "TE",
+        "annual": 1118.51,
+        "annualSecondYear": 1118.51,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.0989,
+          "fixedPerYear": 114.47
+        }
+      },
+      {
+        "id": 6909,
+        "company": "ENDESA ENERGÍA S.A.U.",
+        "name": "Conecta Gas RL.2",
+        "type": "TE",
+        "annual": 1157.15,
+        "annualSecondYear": 1157.15,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.095296,
+          "fixedPerYear": 175.23
+        }
+      },
+      {
+        "id": 1557,
+        "company": "IBERDROLA CLIENTES, S.A.U.",
+        "name": " Plan Gas Hogar RL2 online",
+        "type": "TE",
+        "annual": 1258.84,
+        "annualSecondYear": 1258.84,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.110966,
+          "fixedPerYear": 133.92
+        }
+      },
+      {
+        "id": 4476,
+        "company": "TOTALENERGIES CLIENTES S.A.U.",
+        "name": "A TU AIRE GAS RL2",
+        "type": "TE",
+        "annual": 1270.4,
+        "annualSecondYear": 1270.4,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.1109,
+          "fixedPerYear": 144
+        }
+      },
+      {
+        "id": 7125,
+        "company": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+        "name": "Tarifa Gas Empresa RL2",
+        "type": "TE",
+        "annual": 1288.31,
+        "annualSecondYear": 1288.31,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.1099,
+          "fixedPerYear": 166.8
+        }
+      },
+      {
+        "id": 7107,
+        "company": "REPSOL COMERCIALIZADORA DE ELECTRICIDAD Y GAS, S.L.U",
+        "name": "Tarifa Gas (RL2)",
+        "type": "TE",
+        "annual": 1288.31,
+        "annualSecondYear": 1288.31,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.1099,
+          "fixedPerYear": 166.8
+        }
+      },
+      {
+        "id": 7235,
+        "company": "ENDESA ENERGÍA S.A.U.",
+        "name": "Gas Endesa RL.2",
+        "type": "TE",
+        "annual": 1356.94,
+        "annualSecondYear": 1358.07,
+        "permanence": false,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.115941,
+          "fixedPerYear": 175.19
+        }
+      },
+      {
+        "id": 4475,
+        "company": "TOTALENERGIES CLIENTES S.A.U.",
+        "name": "A TU AIRE GAS RL2 con FACILITA",
+        "type": "TE",
+        "annual": 1396.29,
+        "annualSecondYear": 1396.29,
+        "permanence": false,
+        "extras": true,
+        "green": false,
+        "big": true,
+        "prices": {
+          "perKwh": 0.1109,
+          "fixedPerYear": 248.04
+        }
+      }
+    ],
+    "count": 66
+  }
+}

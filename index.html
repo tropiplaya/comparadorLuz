@@ -1,196 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comparativa de Precios</title>
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: center;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de luz y gas</title>
+  <meta name="description" content="Compara tu tarifa de luz con PVPC y las ofertas de las grandes compañías, actualizadas cada semana. También gas.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h2>Comparativa de Precios Energéticos</h2>
-<table>
-    <thead>
-    <tr>
-        <th>Concepto</th>
-        <th>Valores</th>
-        <th>Precio Actual</th>
-        <th><input type="text" id="nombre-pvpc" value="PVPC"></th>
-        <th><input type="text" id="nombre-alt1" value="Iberdrola 3 periodos"></th>
-        <th><input type="text" id="nombre-alt2" value="Iberdrola fijo"></th>
-        <th><input type="text" id="nombre-alt3" value="Naturgy fijo"></th>
-        <th><input type="text" id="nombre-alt3" value="Naturgy 3 periodos"></th>
-    </tr>
-    </thead>
-    <tbody id="tabla-body">
-    </tbody>
-    <tfoot>
-    <tr>
-        <td><strong>Subtotal</strong></td>
-        <td></td>
-        <td id="total-actual">0</td>
-        <td id="total-alternativo0">0</td>
-        <td id="total-alternativo1">0</td>
-        <td id="total-alternativo2">0</td>
-        <td id="total-alternativo3">0</td>
-        <td id="total-alternativo4">0</td>
-    </tr>
-    <tr>
-        <td><strong>Total (incl. imp. + contador)</strong></td>
-        <td></td>
-        <td id="total-actual-vat">0</td>
-        <td id="total-alternativo0-vat">0</td>
-        <td id="total-alternativo1-vat">0</td>
-        <td id="total-alternativo2-vat">0</td>
-        <td id="total-alternativo3-vat">0</td>
-        <td id="total-alternativo4-vat">0</td>
-    </tr>
-    </tfoot>
-</table>
+<header class="top">
+  <h1>⚡ Comparador de luz y gas</h1>
+  <p class="muted" id="data-info">Cargando ofertas…</p>
+</header>
 
-<p>(Potencia P1) De 08h a 00h (de lunes a viernes) Período Punta</p>
-<p>(Potencia P2) De 00h a 08h (de lunes a viernes) y las 24h (fines de semana y festivos) Período Valle</p>
-<br/>
-<p>(Periodo P1) De 10h a 14h y de 18h a 22h Período Punta</p>
-<p>(Periodo P2) De 8h a 10h, de 14h a 18h y de 22h a 24h Período Llano</p>
-<p>(Periodo P3) De 00h a 8h (de lunes a viernes) y las 24h (fines de semana y festivos) Período Valle</p>
+<main>
+  <section class="card">
+    <h2>Tu consumo de luz</h2>
+    <div class="grid" id="usage-form">
+      <fieldset>
+        <legend>Potencia contratada (kW)</legend>
+        <label>P1 punta <input type="number" step="0.01" min="0" data-usage="kw" data-i="0"></label>
+        <label>P2 valle <input type="number" step="0.01" min="0" data-usage="kw" data-i="1"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Consumo del periodo (kWh)</legend>
+        <label>P1 punta <input type="number" step="1" min="0" data-usage="kwh" data-i="0"></label>
+        <label>P2 llano <input type="number" step="1" min="0" data-usage="kwh" data-i="1"></label>
+        <label>P3 valle <input type="number" step="1" min="0" data-usage="kwh" data-i="2"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Periodo</legend>
+        <label>Días facturados <input type="number" step="1" min="1" data-usage="days"></label>
+      </fieldset>
+    </div>
+    <details>
+      <summary>Impuestos y cargos</summary>
+      <div class="grid">
+        <label>Impuesto eléctrico (%) <input type="number" step="0.0001" min="0" data-tax="ieePct"></label>
+        <label>IVA (%) <input type="number" step="0.1" min="0" data-tax="vatPct"></label>
+        <label>Alquiler contador (€/día) <input type="number" step="0.00001" min="0" data-tax="meterPerDay"></label>
+        <label>Financiación bono social (€/día) <input type="number" step="0.000001" min="0" data-tax="socialBonusPerDay"></label>
+      </div>
+    </details>
+  </section>
 
-<p><strong>Punta = (Punta + llano)</strong></p>
+  <section class="card">
+    <div class="row">
+      <h2>Comparativa de tarifas</h2>
+      <div class="actions">
+        <button type="button" id="add-tariff">+ Tarifa</button>
+        <button type="button" id="reset" class="ghost">Restablecer</button>
+      </div>
+    </div>
+    <p class="muted">Precios sin impuestos: potencia en €/kW·día y energía en €/kWh. Marca ◉ tu tarifa actual para ver cuánto ahorrarías.</p>
+    <div class="scroll">
+      <table class="compare" id="compare"></table>
+    </div>
+  </section>
 
-<div>
-    <h3>Cálculo precio potencia anual a diario</h3>
-    <label for="valor-anual">Valor Anual:</label>
-    <input type="number" id="valor-anual" value="0">
-    <p>Resultado Diario: <span id="resultado-diario">0</span></p>
-</div>
+  <section class="card" id="offers-electricity">
+    <h2>Ofertas de luz de esta semana</h2>
+    <p class="muted" id="elec-profile"></p>
+    <div id="pvpc-card"></div>
+    <h3>Precio único (sin horarios)</h3>
+    <div class="scroll"><table class="offers" id="offers-single"></table></div>
+    <h3>3 periodos (discriminación horaria)</h3>
+    <div class="scroll"><table class="offers" id="offers-periods"></table></div>
+  </section>
 
-<p><a href="https://comparador.cnmc.gob.es/">Comparador CNMC</a></p>
-<p><a href="https://www.iberdrola.es/luz/plan-online">Iberdrola Plan Online</a></p>
-<p><a href="https://www.naturgy.es/hogar/luz">Naturgy</a></p>
+  <section class="card" id="offers-gas">
+    <h2>Ofertas de gas de esta semana</h2>
+    <label class="inline">Tu consumo anual de gas (kWh)
+      <input type="number" step="100" min="0" id="gas-kwh">
+    </label>
+    <p class="muted" id="gas-profile"></p>
+    <p class="warn" id="gas-warning" hidden>Las ofertas son para la tarifa RL.2 (5.000 a 15.000 kWh/año). Con tu consumo te corresponde otra tarifa (RL.1 por debajo, RL.3 por encima) y el coste real será distinto.</p>
+    <div class="scroll"><table class="offers" id="offers-gas-table"></table></div>
+  </section>
 
-<script>
-    const conceptos = ["Potencia Punta", "Potencia Valle", "Consumo Punta", "Consumo Llano", "Consumo Valle"];
-    const valoresPorDefecto = [4.5, 4.5, 181, 139, 171];
-    const preciosActuales = [0.102509, 0.042668, 0.116545, 0.116545, 0.116545];
-    const alternativa0 = [0.102509, 0.042668, 0.247634, 0.161904, 0.138339];
-    const alternativa1 = [0.086301, 0.013014, 0.183576 , 0.130892, 0.098904];
-    const alternativa2 = [0.095890, 0.046548, 0.132000, 0.132000, 0.132000];
-    const alternativa3 = [0.108163, 0.033392, 0.119166, 0.119166, 0.119166];
-    const alternativa4 = [0.108163, 0.033392, 0.185461, 0.116414, 0.082334];
+  <section class="card">
+    <h2>Utilidades</h2>
+    <label class="inline">Potencia anual (€/kW·año)
+      <input type="number" step="0.000001" min="0" id="annual-power">
+    </label>
+    <p>Equivale a <strong id="daily-power">0</strong> €/kW·día.</p>
+    <details>
+      <summary>Horarios de los periodos (2.0TD, península)</summary>
+      <ul>
+        <li><strong>Potencia P1 punta:</strong> 8 a 24 h de lunes a viernes. <strong>P2 valle:</strong> 0 a 8 h de lunes a viernes y todo el día en fines de semana y festivos.</li>
+        <li><strong>Energía P1 punta:</strong> 10 a 14 h y 18 a 22 h. <strong>P2 llano:</strong> 8 a 10 h, 14 a 18 h y 22 a 24 h. <strong>P3 valle:</strong> 0 a 8 h y fines de semana y festivos.</li>
+        <li>En tarifas de 2 periodos, punta = punta + llano.</li>
+      </ul>
+    </details>
+    <p class="links">
+      <a href="https://comparador.cnmc.gob.es/" rel="noopener">Comparador CNMC</a>
+      <a href="https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener">PVPC hoy (REE)</a>
+    </p>
+  </section>
+</main>
 
+<footer class="muted">
+  Ofertas obtenidas cada semana del comparador oficial de la CNMC. Los precios unitarios se deducen de los importes que publica la CNMC; compruébalos en la web de cada compañía antes de contratar.
+</footer>
 
-    function crearTabla() {
-        const tbody = document.getElementById("tabla-body");
-        tbody.innerHTML = "";
-
-        conceptos.forEach((concepto, index) => {
-            const esPotencia = concepto.includes("Potencia");
-            const fila = document.createElement("tr");
-            fila.innerHTML = `
-                    <td>${concepto}</td>
-                    <td>
-                        <input type="number" class="valor" data-index="${index}" value="${valoresPorDefecto[index]}">
-                        ${esPotencia ? " x 30 días" : ""}
-                    </td>
-                    <td><input type="number" class="precio" data-index="${index}" value="${preciosActuales[index]}"></td>
-                    <td><input type="number" class="precio-alt0" data-index="${index}" value="${alternativa0[index]}"></td>
-                    <td><input type="number" class="precio-alt1" data-index="${index}" value="${alternativa1[index]}"></td>
-                    <td><input type="number" class="precio-alt2" data-index="${index}" value="${alternativa2[index]}"></td>
-                    <td><input type="number" class="precio-alt3" data-index="${index}" value="${alternativa3[index]}"></td>
-                    <td><input type="number" class="precio-alt4" data-index="${index}" value="${alternativa4[index]}"></td>
-                `;
-            tbody.appendChild(fila);
-        });
-
-        document.querySelectorAll("input").forEach(input => {
-            input.addEventListener("input", calcularTotales);
-        });
-    }
-
-    function calcularTotales() {
-        let totalActual = 0;
-        let totalAlternativo0 = 0;
-        let totalAlternativo1 = 0;
-        let totalAlternativo2 = 0;
-        let totalAlternativo3 = 0;
-        let totalAlternativo4 = 0;
-
-        let totalActualVat = 0;
-        let totalAlternativo0Vat = 0;
-        let totalAlternativo1Vat = 0;
-        let totalAlternativo2Vat = 0;
-        let totalAlternativo3Vat = 0;
-        let totalAlternativo4Vat = 0;
-
-        let alquilerContador = 0.02663;
-        let impuestoElectricidad = 5.11269632;
-
-        document.querySelectorAll(".valor").forEach((input, index) => {
-            let valor = parseFloat(input.value) || 0;
-            if (conceptos[index].includes("Potencia")) {
-                valor *= 30;
-            }
-            const precioActual = parseFloat(document.querySelector(`.precio[data-index='${index}']`).value) || 0;
-            const precioAlt0 = parseFloat(document.querySelector(`.precio-alt0[data-index='${index}']`).value) || 0;
-            const precioAlt1 = parseFloat(document.querySelector(`.precio-alt1[data-index='${index}']`).value) || 0;
-            const precioAlt2 = parseFloat(document.querySelector(`.precio-alt2[data-index='${index}']`).value) || 0;
-            const precioAlt3 = parseFloat(document.querySelector(`.precio-alt3[data-index='${index}']`).value) || 0;
-            const precioAlt4 = parseFloat(document.querySelector(`.precio-alt4[data-index='${index}']`).value) || 0;
-
-            totalActual += valor * precioActual;
-            totalActualVat = (totalActual + totalActual * impuestoElectricidad / 100 + 30 * alquilerContador) * 1.21;
-
-            totalAlternativo0 += valor * precioAlt0;
-            totalAlternativo0Vat = (totalAlternativo0 + totalAlternativo0 * impuestoElectricidad / 100 + 30 * alquilerContador) * 1.21;
-
-            totalAlternativo1 += valor * precioAlt1;
-            totalAlternativo1Vat = (totalAlternativo1 + totalAlternativo1 * impuestoElectricidad / 100 + 30 * alquilerContador) * 1.21;
-
-            totalAlternativo2 += valor * precioAlt2;
-            totalAlternativo2Vat = (totalAlternativo2 + totalAlternativo2 * impuestoElectricidad / 100 + 30 * alquilerContador) * 1.21;
-
-            totalAlternativo3 += valor * precioAlt3;
-            totalAlternativo3Vat = (totalAlternativo3 + totalAlternativo3 * impuestoElectricidad / 100 + 30 * alquilerContador) * 1.21;
-
-            totalAlternativo4 += valor * precioAlt4;
-            totalAlternativo4Vat = (totalAlternativo4 + totalAlternativo4 * impuestoElectricidad / 100 + 30 * alquilerContador) * 1.21;
-        });
-
-        document.getElementById("total-actual").textContent = totalActual.toFixed(2);
-        document.getElementById("total-alternativo0").textContent = totalAlternativo0.toFixed(2);
-        document.getElementById("total-alternativo1").textContent = totalAlternativo1.toFixed(2);
-        document.getElementById("total-alternativo2").textContent = totalAlternativo2.toFixed(2);
-        document.getElementById("total-alternativo3").textContent = totalAlternativo3.toFixed(2);
-        document.getElementById("total-alternativo4").textContent = totalAlternativo4.toFixed(2);
-
-
-        document.getElementById("total-actual-vat").textContent = totalActualVat.toFixed(2);
-        document.getElementById("total-alternativo0-vat").textContent = totalAlternativo0Vat.toFixed(2);
-        document.getElementById("total-alternativo1-vat").textContent = totalAlternativo1Vat.toFixed(2);
-        document.getElementById("total-alternativo2-vat").textContent = totalAlternativo2Vat.toFixed(2);
-        document.getElementById("total-alternativo3-vat").textContent = totalAlternativo3Vat.toFixed(2);
-        document.getElementById("total-alternativo4-vat").textContent = totalAlternativo4Vat.toFixed(2);
-    }
-
-    document.getElementById("valor-anual").addEventListener("input", function() {
-        const valorAnual = parseFloat(this.value) || 0;
-        document.getElementById("resultado-diario").textContent = (valorAnual / 365).toFixed(6);
-    });
-
-    crearTabla();
-    calcularTotales();
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

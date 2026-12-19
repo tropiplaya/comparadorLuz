@@ -1,0 +1,164 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1d2330;
+  --muted: #5f6b7a;
+  --line: #dde2e8;
+  --accent: #0b6bcb;
+  --best: #e3f6e8;
+  --best-text: #1b7a3a;
+  --worse: #b3261e;
+  --radius: 12px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --card: #1c2027;
+    --text: #e8ebf0;
+    --muted: #9aa5b4;
+    --line: #2f3641;
+    --accent: #5aa9ff;
+    --best: #183a24;
+    --best-text: #7ee2a0;
+    --worse: #ff8a80;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.top, main, footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.top { padding-top: 1.2rem; }
+.top h1 { margin: 0 0 0.2rem; font-size: clamp(1.4rem, 4vw, 2rem); }
+
+footer { padding-bottom: 2rem; font-size: 0.85rem; }
+
+.muted { color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+
+.card h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+.card h3 { margin: 1.2rem 0 0.4rem; font-size: 1rem; }
+
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.actions { display: flex; gap: 0.5rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem 0.7rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+legend { font-weight: 600; padding: 0 0.3rem; }
+
+label { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+label.inline { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 0.4rem; }
+
+input[type="number"], input[type="text"] {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.35rem 0.45rem;
+  width: 8.5rem;
+  min-height: 2.2rem;
+}
+
+input[type="text"] { width: 11rem; font-weight: 600; }
+
+button {
+  font: inherit;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  min-height: 2.4rem;
+  cursor: pointer;
+}
+
+button.ghost, button.small { background: transparent; color: var(--accent); }
+button.small { padding: 0.15rem 0.5rem; min-height: 2rem; font-size: 0.85rem; }
+
+details { margin-top: 0.8rem; }
+summary { cursor: pointer; font-weight: 600; }
+
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.5rem; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+
+.compare th:first-child, .compare td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--card);
+  z-index: 1;
+}
+
+.compare input[type="number"] { width: 6.6rem; text-align: right; }
+.compare .total td { font-weight: 700; font-size: 1.05rem; }
+.compare .best { background: var(--best); color: var(--best-text); }
+.compare .head-tools { display: flex; gap: 0.3rem; justify-content: flex-end; align-items: center; margin-top: 0.3rem; }
+.compare .head-tools label { gap: 0.2rem; font-weight: 400; font-size: 0.85rem; }
+
+.save { color: var(--best-text); }
+.lose { color: var(--worse); }
+
+.offers td:nth-child(2) { white-space: normal; min-width: 12rem; text-align: left; }
+.offers tr.highlight td { background: var(--best); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  margin-left: 0.3rem;
+  color: var(--muted);
+}
+
+.pvpc {
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.warn { color: var(--worse); font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 1rem; }
+a { color: var(--accent); }

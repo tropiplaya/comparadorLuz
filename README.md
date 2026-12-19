@@ -1,2 +1,19 @@
 # comparadorLuz
-comparar precio de tarifas de luz por precios y tramos
+
+Comparador de tarifas de luz (2.0TD, 3 periodos) y gas (RL.2) para pequeño consumidor.
+
+- **Comparativa manual**: introduce tu potencia, consumo por periodo y días, y compara tarifas con impuestos (impuesto eléctrico, alquiler de contador, bono social e IVA). Se guarda en el navegador.
+- **Ofertas de la semana**: PVPC, ofertas de precio único y de 3 periodos, y gas con la TUR. Se muestran las grandes compañías (Iberdrola, Endesa, Naturgy, Repsol, TotalEnergies) y las 5 ofertas más baratas de cualquier compañía.
+- **Fuente**: API pública del [comparador de la CNMC](https://comparador.cnmc.gob.es/), código postal 28001. Los precios unitarios se deducen variando el consumo en las consultas; las ofertas que no encajan con precios fijos se marcan como aproximadas.
+
+## Actualización automática
+
+El workflow `.github/workflows/update-offers.yml` se ejecuta cada lunes a las 06:00 UTC (y a mano desde la pestaña Actions), regenera `data/offers.json`, pasa los tests y sube el fichero si ha cambiado.
+
+## Desarrollo
+
+```
+npm test
+npm run update-offers
+python3 -m http.server
+```

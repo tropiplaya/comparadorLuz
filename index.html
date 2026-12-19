@@ -10,52 +10,55 @@
 </head>
 <body>
 <header class="top">
-  <h1>⚡ Comparador de luz y gas</h1>
-  <p class="muted" id="data-info">Cargando ofertas…</p>
+  <div class="row">
+    <h1 data-i18n="header.title">⚡ Comparador de luz y gas</h1>
+    <button type="button" class="ghost lang-btn" id="lang-switch" data-i18n="lang.switch" data-i18n-aria="lang.switchAria">中文</button>
+  </div>
+  <p class="muted" id="data-info" data-i18n="header.loading">Cargando ofertas…</p>
 </header>
 
 <main>
   <section class="card">
-    <h2>Tu consumo de luz</h2>
+    <h2 data-i18n="usage.title">Tu consumo de luz</h2>
     <div class="grid" id="usage-form">
       <fieldset>
-        <legend>Potencia contratada (kW)</legend>
-        <label>P1 punta <input type="number" step="0.01" min="0" data-usage="kw" data-i="0"></label>
-        <label>P2 valle <input type="number" step="0.01" min="0" data-usage="kw" data-i="1"></label>
+        <legend data-i18n="usage.power">Potencia contratada (kW)</legend>
+        <label><span data-i18n="period.p1power">P1 punta</span> <input type="number" step="0.01" min="0" data-usage="kw" data-i="0"></label>
+        <label><span data-i18n="period.p2power">P2 valle</span> <input type="number" step="0.01" min="0" data-usage="kw" data-i="1"></label>
       </fieldset>
       <fieldset>
-        <legend>Consumo del periodo (kWh)</legend>
-        <label>P1 punta <input type="number" step="1" min="0" data-usage="kwh" data-i="0"></label>
-        <label>P2 llano <input type="number" step="1" min="0" data-usage="kwh" data-i="1"></label>
-        <label>P3 valle <input type="number" step="1" min="0" data-usage="kwh" data-i="2"></label>
+        <legend data-i18n="usage.energy">Consumo del periodo (kWh)</legend>
+        <label><span data-i18n="period.p1">P1 punta</span> <input type="number" step="1" min="0" data-usage="kwh" data-i="0"></label>
+        <label><span data-i18n="period.p2">P2 llano</span> <input type="number" step="1" min="0" data-usage="kwh" data-i="1"></label>
+        <label><span data-i18n="period.p3">P3 valle</span> <input type="number" step="1" min="0" data-usage="kwh" data-i="2"></label>
       </fieldset>
       <fieldset>
-        <legend>Periodo</legend>
-        <label>Días facturados <input type="number" step="1" min="1" data-usage="days"></label>
+        <legend data-i18n="usage.period">Periodo</legend>
+        <label><span data-i18n="usage.days">Días facturados</span> <input type="number" step="1" min="1" data-usage="days"></label>
       </fieldset>
     </div>
     <details>
-      <summary>Impuestos y cargos</summary>
+      <summary data-i18n="taxes.title">Impuestos y cargos</summary>
       <div class="grid">
-        <label>Impuesto eléctrico (%) <input type="number" step="0.0001" min="0" data-tax="ieePct"></label>
-        <label>IVA (%) <input type="number" step="0.1" min="0" data-tax="vatPct"></label>
-        <label>Alquiler contador (€/día) <input type="number" step="0.00001" min="0" data-tax="meterPerDay"></label>
-        <label>Financiación bono social (€/día) <input type="number" step="0.000001" min="0" data-tax="socialBonusPerDay"></label>
+        <label><span data-i18n="taxes.iee">Impuesto eléctrico (%)</span> <input type="number" step="0.0001" min="0" data-tax="ieePct"></label>
+        <label><span data-i18n="taxes.vat">IVA (%)</span> <input type="number" step="0.1" min="0" data-tax="vatPct"></label>
+        <label><span data-i18n="taxes.meter">Alquiler contador (€/día)</span> <input type="number" step="0.00001" min="0" data-tax="meterPerDay"></label>
+        <label><span data-i18n="taxes.social">Financiación bono social (€/día)</span> <input type="number" step="0.000001" min="0" data-tax="socialBonusPerDay"></label>
       </div>
     </details>
   </section>
 
   <section class="card">
     <div class="row">
-      <h2>Tu tarifa actual</h2>
+      <h2 data-i18n="current.title">Tu tarifa actual</h2>
       <div class="actions">
-        <button type="button" id="reset" class="ghost">Restablecer</button>
+        <button type="button" id="reset" class="ghost" data-i18n="current.reset">Restablecer</button>
       </div>
     </div>
-    <p class="muted">Copia los precios de tu factura o de tu contrato, sin impuestos: potencia en €/kW·día y energía en €/kWh. Si tu tarifa aparece abajo, pulsa «Es la mía».</p>
+    <p class="muted" data-i18n="current.help">Copia los precios de tu factura o de tu contrato, sin impuestos: potencia en €/kW·día y energía en €/kWh. Si tu tarifa aparece abajo, pulsa «Es la mía».</p>
     <div class="current">
       <div class="current-form">
-        <label class="inline name-field">Nombre <input type="text" id="current-name"></label>
+        <label class="inline name-field"><span data-i18n="current.name">Nombre</span> <input type="text" id="current-name"></label>
         <div class="price-groups" id="current-prices"></div>
       </div>
       <table class="bill" id="current-bill"></table>
@@ -63,47 +66,47 @@
   </section>
 
   <section class="card" id="offers-electricity">
-    <h2>Ofertas de luz de esta semana</h2>
+    <h2 data-i18n="elec.title">Ofertas de luz de esta semana</h2>
     <p class="muted" id="elec-profile"></p>
     <div id="pvpc-card"></div>
-    <h3>Precio único (sin horarios)</h3>
+    <h3 data-i18n="elec.single">Precio único (sin horarios)</h3>
     <div class="scroll"><table class="offers" id="offers-single"></table></div>
-    <h3>3 periodos (discriminación horaria)</h3>
+    <h3 data-i18n="elec.periods">3 periodos (discriminación horaria)</h3>
     <div class="scroll"><table class="offers" id="offers-periods"></table></div>
   </section>
 
   <section class="card" id="offers-gas">
-    <h2>Ofertas de gas de esta semana</h2>
-    <label class="inline">Tu consumo anual de gas (kWh)
+    <h2 data-i18n="gas.title">Ofertas de gas de esta semana</h2>
+    <label class="inline"><span data-i18n="gas.kwh">Tu consumo anual de gas (kWh)</span>
       <input type="number" step="100" min="0" id="gas-kwh">
     </label>
     <p class="muted" id="gas-profile"></p>
-    <p class="warn" id="gas-warning" hidden>Las ofertas son para la tarifa RL.2 (5.000 a 15.000 kWh/año). Con tu consumo te corresponde otra tarifa (RL.1 por debajo, RL.3 por encima) y el coste real será distinto.</p>
+    <p class="warn" id="gas-warning" hidden data-i18n="gas.warning">Las ofertas son para la tarifa RL.2 (5.000 a 15.000 kWh/año). Con tu consumo te corresponde otra tarifa (RL.1 por debajo, RL.3 por encima) y el coste real será distinto.</p>
     <div class="scroll"><table class="offers" id="offers-gas-table"></table></div>
   </section>
 
   <section class="card">
-    <h2>Utilidades</h2>
-    <label class="inline">Potencia anual (€/kW·año)
+    <h2 data-i18n="tools.title">Utilidades</h2>
+    <label class="inline"><span data-i18n="tools.annual">Potencia anual (€/kW·año)</span>
       <input type="number" step="0.000001" min="0" id="annual-power">
     </label>
-    <p>Equivale a <strong id="daily-power">0</strong> €/kW·día.</p>
+    <p><span data-i18n="tools.equals">Equivale a</span> <strong id="daily-power">0</strong> <span data-i18n="tools.perDay">€/kW·día.</span></p>
     <details>
-      <summary>Horarios de los periodos (2.0TD, península)</summary>
+      <summary data-i18n="tools.periodsTitle">Horarios de los periodos (2.0TD, península)</summary>
       <ul>
-        <li><strong>Potencia P1 punta:</strong> 8 a 24 h de lunes a viernes. <strong>P2 valle:</strong> 0 a 8 h de lunes a viernes y todo el día en fines de semana y festivos.</li>
-        <li><strong>Energía P1 punta:</strong> 10 a 14 h y 18 a 22 h. <strong>P2 llano:</strong> 8 a 10 h, 14 a 18 h y 22 a 24 h. <strong>P3 valle:</strong> 0 a 8 h y fines de semana y festivos.</li>
-        <li>En tarifas de 2 periodos, punta = punta + llano.</li>
+        <li data-i18n="tools.periodsPower"></li>
+        <li data-i18n="tools.periodsEnergy"></li>
+        <li data-i18n="tools.periodsTwo"></li>
       </ul>
     </details>
     <p class="links">
-      <a href="https://comparador.cnmc.gob.es/" rel="noopener">Comparador CNMC</a>
-      <a href="https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener">PVPC hoy (REE)</a>
+      <a href="https://comparador.cnmc.gob.es/" rel="noopener" data-i18n="tools.cnmc">Comparador CNMC</a>
+      <a href="https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener" data-i18n="tools.ree">PVPC hoy (REE)</a>
     </p>
   </section>
 </main>
 
-<footer class="muted">
+<footer class="muted" data-i18n="footer">
   Ofertas obtenidas cada semana del comparador oficial de la CNMC. Los precios unitarios se deducen de los importes que publica la CNMC; compruébalos en la web de cada compañía antes de contratar.
 </footer>
 

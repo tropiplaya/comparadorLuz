@@ -9,13 +9,23 @@ import {
   tariffFromOffer,
   toNumber,
 } from './calc.js';
+import { LANG_KEY, LOCALES, detectLang, makeT } from './i18n.js';
 
 const STORE_KEY = 'comparador-luz:v2';
 const GAS_KEY = 'comparador-luz:gas-kwh';
 const GAS_VAT_PCT = 21;
 const RL2_RANGE = [5000, 15000];
-const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
-const num = (d) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+let lang = detectLang();
+let t = makeT(lang);
+let eur;
+let num;
+
+function setFormatters() {
+  const locale = LOCALES[lang];
+  eur = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
+  num = (d) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+setFormatters();
 
 function load() {
   try {
@@ -74,18 +84,11 @@ function bindInputs() {
 }
 
 const ROWS = [
-  ...POWER_PERIODS.map((p, i) => ({ label: `Potencia ${p}`, unit: '€/kW·día', kind: 'power', i })),
-  ...ENERGY_PERIODS.map((p, i) => ({ label: `Energía ${p}`, unit: '€/kWh', kind: 'energy', i })),
+  ...POWER_PERIODS.map((p, i) => ({ label: p, kind: 'power', i })),
+  ...ENERGY_PERIODS.map((p, i) => ({ label: p, kind: 'energy', i })),
 ];
 
-const RESULT_ROWS = [
-  ['power', 'Término de potencia'],
-  ['energy', 'Término de energía'],
-  ['socialBonus', 'Bono social'],
-  ['iee', 'Impuesto eléctrico'],
-  ['meter', 'Alquiler contador'],
-  ['vat', 'IVA'],
-];
+const RESULT_ROWS = ['power', 'energy', 'socialBonus', 'iee', 'meter', 'vat'];
 
 function current() {
   return state.tariffs[state.currentIndex] ?? state.tariffs[0];
@@ -96,32 +99,32 @@ function currentBill() {
 }
 
 function renderCurrentInputs() {
-  const t = current();
+  const tariff = current();
   const name = document.getElementById('current-name');
-  name.value = t.name;
+  name.value = tariff.name;
   name.oninput = () => {
-    t.name = name.value.slice(0, 60);
+    tariff.name = name.value.slice(0, 60);
     save();
   };
   const box = document.getElementById('current-prices');
   const field = (row) => h('label', {},
-    h('span', { text: row.label.replace(/^(Potencia|Energía) /, '') }),
+    h('span', { text: row.label }),
     h('input', {
       type: 'number',
       step: '0.000001',
       min: '0',
-      value: t[row.kind][row.i],
+      value: tariff[row.kind][row.i],
       'data-price': `${row.kind}-${row.i}`,
       oninput: (e) => {
-        t[row.kind][row.i] = toNumber(e.target.value);
+        tariff[row.kind][row.i] = toNumber(e.target.value);
         save();
         renderCurrentBill();
         renderOffers();
       },
     }));
   box.replaceChildren(
-    h('fieldset', {}, h('legend', { text: 'Potencia (€/kW·día)' }), ...ROWS.filter((r) => r.kind === 'power').map(field)),
-    h('fieldset', {}, h('legend', { text: 'Energía (€/kWh)' }), ...ROWS.filter((r) => r.kind === 'energy').map(field)),
+    h('fieldset', {}, h('legend', { text: t('current.powerGroup') }), ...ROWS.filter((r) => r.kind === 'power').map(field)),
+    h('fieldset', {}, h('legend', { text: t('current.energyGroup') }), ...ROWS.filter((r) => r.kind === 'energy').map(field)),
   );
   renderCurrentBill();
 }
@@ -130,20 +133,20 @@ function renderCurrentBill() {
   const table = document.getElementById('current-bill');
   const b = currentBill();
   const rows = RESULT_ROWS
-    .filter(([key]) => key !== 'socialBonus' || toNumber(state.taxes.socialBonusPerDay))
-    .map(([key, label]) => h('tr', {}, h('td', { text: label }), h('td', { text: eur.format(b[key]) })));
+    .filter((key) => key !== 'socialBonus' || toNumber(state.taxes.socialBonusPerDay))
+    .map((key) => h('tr', {}, h('td', { text: t(`bill.${key}`) }), h('td', { text: eur.format(b[key]) })));
   const yearly = b.total * (365 / Math.max(1, toNumber(state.usage.days)));
-  table.replaceChildren(h('caption', { text: 'Tu factura con estos precios' }), h('tbody', {}, ...rows,
-    h('tr', { class: 'total' }, h('td', { text: `Total ${state.usage.days} días` }), h('td', { id: 'current-total', text: eur.format(b.total) })),
-    h('tr', { class: 'yearly' }, h('td', { text: 'Equivale al año' }), h('td', { text: eur.format(yearly) }))));
+  table.replaceChildren(h('caption', { text: t('bill.caption') }), h('tbody', {}, ...rows,
+    h('tr', { class: 'total' }, h('td', { text: t('bill.total', { days: state.usage.days }) }), h('td', { id: 'current-total', text: eur.format(b.total) })),
+    h('tr', { class: 'yearly' }, h('td', { text: t('bill.yearly') }), h('td', { text: eur.format(yearly) }))));
 }
 
 function adopt(offer, name) {
-  const t = current();
+  const tariff = current();
   const from = tariffFromOffer(offer);
-  t.name = (name ?? `${shortCompany(offer.company)} · ${offer.name.trim()}`).slice(0, 60);
-  t.power = from.power;
-  t.energy = from.energy;
+  tariff.name = (name ?? `${shortCompany(offer.company)} · ${offer.name.trim()}`).slice(0, 60);
+  tariff.power = from.power;
+  tariff.energy = from.energy;
   save();
   renderCurrentInputs();
   renderOffers();
@@ -152,11 +155,11 @@ function adopt(offer, name) {
 
 function badges(o) {
   const list = [
-    o.big ? null : h('span', { class: 'badge badge-cheap', text: 'entra por precio' }),
-    o.permanence ? h('span', { class: 'badge', text: 'permanencia' }) : null,
-    o.extras ? h('span', { class: 'badge', text: 'servicios extra' }) : null,
-    o.green ? h('span', { class: 'badge badge-green', text: 'verde' }) : null,
-    o.prices?.approx ? h('span', { class: 'badge badge-warn', title: 'El importe de la CNMC no encaja del todo con precios fijos: puede haber descuentos o tramos.', text: 'precio aproximado' }) : null,
+    o.big ? null : h('span', { class: 'badge badge-cheap', text: t('badge.cheap') }),
+    o.permanence ? h('span', { class: 'badge', text: t('badge.permanence') }) : null,
+    o.extras ? h('span', { class: 'badge', text: t('badge.extras') }) : null,
+    o.green ? h('span', { class: 'badge badge-green', text: t('badge.green') }) : null,
+    o.prices?.approx ? h('span', { class: 'badge badge-warn', title: t('badge.approxTitle'), text: t('badge.approx') }) : null,
   ].filter(Boolean);
   return list.length ? h('div', { class: 'badges' }, ...list) : null;
 }
@@ -191,14 +194,14 @@ function diffSpan(bill) {
   if (Math.abs(diff) < 0.005) return null;
   const yearly = diff * (365 / Math.max(1, toNumber(state.usage.days)));
   const sign = diff > 0 ? '+' : '';
-  return h('small', { class: diff < 0 ? 'save' : 'lose', text: `${sign}${eur.format(diff)} · ${sign}${eur.format(yearly)}/año` });
+  return h('small', { class: diff < 0 ? 'save' : 'lose', text: `${sign}${eur.format(diff)} · ${sign}${eur.format(yearly)}${t('diff.perYear')}` });
 }
 
 function renderElectricityTable(id, list) {
   const table = document.getElementById(id);
   table.replaceChildren();
   if (!list.length) {
-    table.append(h('tbody', {}, h('tr', {}, h('td', { class: 'muted', text: 'Sin ofertas esta semana.' }))));
+    table.append(h('tbody', {}, h('tr', {}, h('td', { class: 'muted', text: t('elec.none') }))));
     return;
   }
   const rows = list
@@ -208,30 +211,30 @@ function renderElectricityTable(id, list) {
     h('col', { class: 'c-offer' }), h('col', { class: 'c-bill' }), h('col', { class: 'c-year hide-sm' }),
     h('col', { class: 'c-price hide-sm' }), h('col', { class: 'c-price hide-sm' }), h('col', { class: 'c-action' })));
   table.append(h('thead', {}, h('tr', {},
-    h('th', { text: 'Oferta' }),
-    h('th', { class: 'num' }, `Tu factura · ${state.usage.days} d`, h('span', { class: 'th-sub', text: 'frente a la tuya' })),
-    h('th', { class: 'num hide-sm' }, 'Año', h('span', { class: 'th-sub', text: 'perfil CNMC' })),
-    h('th', { class: 'num hide-sm' }, 'Potencia P1 · P2', h('span', { class: 'th-sub', text: '€/kW·día' })),
-    h('th', { class: 'num hide-sm' }, 'Energía', h('span', { class: 'th-sub', text: '€/kWh' })),
-    h('th', { class: 'sr-only', text: 'Acción' }))));
+    h('th', { text: t('col.offer') }),
+    h('th', { class: 'num' }, t('col.bill', { days: state.usage.days }), h('span', { class: 'th-sub', text: t('col.vsYours') })),
+    h('th', { class: 'num hide-sm' }, t('col.year'), h('span', { class: 'th-sub', text: t('col.cnmc') })),
+    h('th', { class: 'num hide-sm' }, t('col.power'), h('span', { class: 'th-sub', text: t('unit.powerDay') })),
+    h('th', { class: 'num hide-sm' }, t('col.energy'), h('span', { class: 'th-sub', text: t('unit.kwh') })),
+    h('th', { class: 'sr-only', text: t('col.action') }))));
   const tbody = h('tbody');
   let approxShown = false;
   rows.forEach(({ o, bill }, idx) => {
     if (o.prices.approx && !approxShown) {
       approxShown = true;
-      tbody.append(h('tr', { class: 'group-row' }, h('td', { colspan: '6', text: 'Con descuentos o tramos: el importe es aproximado' })));
+      tbody.append(h('tr', { class: 'group-row' }, h('td', { colspan: '6', text: t('elec.approxGroup') })));
     }
     const energy = o.prices.singlePrice ? num(4).format(o.prices.energy[0]) : fmtPrices(o.prices.energy);
     const mobilePrices = h('div', { class: 'only-sm muted small-prices' },
-      h('div', { text: `Potencia ${fmtPrices(o.prices.power)} €/kW·día` }),
-      h('div', { text: `Energía ${energy} €/kWh` }));
+      h('div', { text: t('mobile.power', { v: fmtPrices(o.prices.power) }) }),
+      h('div', { text: t('mobile.energy', { v: energy }) }));
     tbody.append(h('tr', { class: idx === 0 && !o.prices.approx ? 'highlight' : '' },
       offerCell(shortCompany(o.company), o.name, o, mobilePrices),
-      h('td', { class: 'num' }, h('div', { class: 'amount', text: eur.format(bill) }), diffSpan(bill) ?? h('small', { class: 'muted', text: '= la tuya' })),
+      h('td', { class: 'num' }, h('div', { class: 'amount', text: eur.format(bill) }), diffSpan(bill) ?? h('small', { class: 'muted', text: t('diff.equal') })),
       h('td', { class: 'num hide-sm', text: eur.format(o.annual) }),
       h('td', { class: 'num hide-sm', text: fmtPrices(o.prices.power) }),
       h('td', { class: 'num hide-sm', text: energy }),
-      h('td', { class: 'action' }, h('button', { type: 'button', class: 'small', text: 'Es la mía', onclick: () => adopt(o) })),
+      h('td', { class: 'action' }, h('button', { type: 'button', class: 'small', text: t('btn.mine'), onclick: () => adopt(o) })),
     ));
   });
   table.append(tbody);
@@ -243,11 +246,11 @@ function renderPvpc(pvpc) {
   if (!pvpc?.prices) return;
   const bill = periodBill(pvpc);
   box.append(h('div', { class: 'pvpc' },
-    h('div', { class: 'pvpc-title' }, h('div', { class: 'company', text: 'PVPC · tarifa regulada' }), h('div', { class: 'muted', text: pvpc.name })),
-    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: `Tu factura · ${state.usage.days} d` }), h('span', { class: 'amount', text: eur.format(bill) }), diffSpan(bill) ?? h('small', { class: 'muted', text: '= la tuya' })),
-    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: 'Año · perfil CNMC' }), h('span', { class: 'amount', text: eur.format(pvpc.annual) })),
-    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: 'Energía media estimada' }), h('span', { text: `${fmtPrices(pvpc.prices.energy)} €/kWh` })),
-    h('button', { type: 'button', class: 'small', text: 'Es la mía', onclick: () => adopt(pvpc, 'PVPC (estimado)') }),
+    h('div', { class: 'pvpc-title' }, h('div', { class: 'company', text: t('pvpc.title') }), h('div', { class: 'muted', text: pvpc.name })),
+    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: t('col.bill', { days: state.usage.days }) }), h('span', { class: 'amount', text: eur.format(bill) }), diffSpan(bill) ?? h('small', { class: 'muted', text: t('diff.equal') })),
+    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: t('pvpc.year') }), h('span', { class: 'amount', text: eur.format(pvpc.annual) })),
+    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: t('pvpc.energy') }), h('span', { text: `${fmtPrices(pvpc.prices.energy)} €/kWh` })),
+    h('button', { type: 'button', class: 'small', text: t('btn.mine'), onclick: () => adopt(pvpc, t('pvpc.adoptName')) }),
   ));
 }
 
@@ -266,18 +269,18 @@ function renderGas() {
   const list = [g.tur, ...g.offers].filter((o) => o?.prices);
   const rows = list.map((o) => ({ o, bill: gasBillFor(o.prices, kwh, GAS_VAT_PCT).total })).sort((a, b) => a.bill - b.bill);
   table.append(h('thead', {}, h('tr', {},
-    h('th', { text: 'Oferta' }),
-    h('th', { class: 'num' }, 'Tu coste', h('span', { class: 'th-sub', text: 'al año' })),
-    h('th', { class: 'num' }, 'Al mes', h('span', { class: 'th-sub', text: 'media' })),
-    h('th', { class: 'num hide-sm' }, 'Fijo', h('span', { class: 'th-sub', text: '€/año' })),
-    h('th', { class: 'num hide-sm' }, 'Variable', h('span', { class: 'th-sub', text: '€/kWh' })))));
+    h('th', { text: t('col.offer') }),
+    h('th', { class: 'num' }, t('gas.cost'), h('span', { class: 'th-sub', text: t('gas.perYear') })),
+    h('th', { class: 'num' }, t('gas.month'), h('span', { class: 'th-sub', text: t('gas.average') })),
+    h('th', { class: 'num hide-sm' }, t('gas.fixed'), h('span', { class: 'th-sub', text: t('unit.year') })),
+    h('th', { class: 'num hide-sm' }, t('gas.variable'), h('span', { class: 'th-sub', text: t('unit.kwh') })))));
   const tbody = h('tbody');
   rows.forEach(({ o, bill }, idx) => {
     const isTur = o === g.tur;
     tbody.append(h('tr', { class: idx === 0 ? 'highlight' : '' },
-      offerCell(isTur ? 'Tarifa regulada' : shortCompany(o.company), isTur ? 'TUR (último recurso)' : o.name, isTur ? { ...o, big: true } : o),
-      h('td', { class: 'num' }, h('div', { class: 'amount', text: eur.format(bill) }), h('small', { class: 'only-sm muted', text: 'al año' })),
-      h('td', { class: 'num' }, h('div', { text: eur.format(bill / 12) }), h('small', { class: 'only-sm muted', text: 'al mes' })),
+      offerCell(isTur ? t('gas.regulated') : shortCompany(o.company), isTur ? t('gas.tur') : o.name, isTur ? { ...o, big: true } : o),
+      h('td', { class: 'num' }, h('div', { class: 'amount', text: eur.format(bill) }), h('small', { class: 'only-sm muted', text: t('gas.perYear') })),
+      h('td', { class: 'num' }, h('div', { text: eur.format(bill / 12) }), h('small', { class: 'only-sm muted', text: t('gas.perMonth') })),
       h('td', { class: 'num hide-sm', text: num(2).format(o.prices.fixedPerYear) }),
       h('td', { class: 'num hide-sm', text: num(4).format(o.prices.perKwh) }),
     ));
@@ -293,22 +296,60 @@ function renderOffers() {
   renderGas();
 }
 
+function renderInfo() {
+  if (!offersData) return;
+  const date = new Date(offersData.updatedAt).toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('data-info').textContent = t('header.updated', { date, cp: offersData.postalCode });
+  const p = offersData.electricityProfile;
+  document.getElementById('elec-profile').textContent = t('elec.profile', {
+    tariff: p.tariff,
+    kw: p.kw.join('/'),
+    kwh: p.kwhYear.reduce((a, b) => a + b, 0),
+  });
+  document.getElementById('gas-profile').textContent = t('gas.profile', { tariff: offersData.gasProfile.tariff });
+}
+
+function applyStatic() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'es';
+  document.title = t('meta.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+}
+
+function setLang(next) {
+  lang = next;
+  t = makeT(lang);
+  setFormatters();
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {}
+  const url = new URL(location.href);
+  if (lang === 'es') url.searchParams.delete('lang');
+  else url.searchParams.set('lang', lang);
+  history.replaceState(null, '', url);
+  applyStatic();
+  renderInfo();
+  renderCurrentInputs();
+  renderOffers();
+  document.getElementById('daily-power').textContent = num(6).format(annualToDaily(document.getElementById('annual-power').value));
+}
+
 async function loadOffers() {
   const info = document.getElementById('data-info');
   try {
     const res = await fetch('data/offers.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(String(res.status));
     offersData = await res.json();
-    const date = new Date(offersData.updatedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-    info.textContent = `Ofertas actualizadas el ${date} · fuente: CNMC · código postal ${offersData.postalCode}`;
-    const p = offersData.electricityProfile;
-    document.getElementById('elec-profile').textContent =
-      `«Tu factura» usa tu consumo de arriba. «Año (perfil CNMC)» es la estimación oficial para ${p.tariff} con ${p.kw.join('/')} kW y ${p.kwhYear.reduce((a, b) => a + b, 0)} kWh/año, IVA incluido.`;
-    document.getElementById('gas-profile').textContent =
-      `Tarifa ${offersData.gasProfile.tariff}. Coste con impuesto de hidrocarburos e IVA. Fijo y variable sin impuestos.`;
+    renderInfo();
     renderOffers();
   } catch {
-    info.textContent = 'No se han podido cargar las ofertas de esta semana. La comparativa manual sigue funcionando.';
+    offersData = null;
+    info.textContent = t('header.error');
     document.getElementById('offers-electricity').hidden = true;
     document.getElementById('offers-gas').hidden = true;
   }
@@ -352,6 +393,9 @@ document.getElementById('reset').addEventListener('click', () => {
   renderOffers();
 });
 
+document.getElementById('lang-switch').addEventListener('click', () => setLang(lang === 'es' ? 'zh' : 'es'));
+
+applyStatic();
 bindInputs();
 initGas();
 initUtilities();

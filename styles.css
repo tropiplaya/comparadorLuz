@@ -231,3 +231,7 @@ a { color: var(--accent); }
   .price-groups input { width: 6.5rem; }
   .pvpc button { grid-column: 1 / -1; justify-self: start; }
 }
+
+.top .row { align-items: center; }
+.lang-btn { font-weight: 700; }
+body:lang(zh) { line-height: 1.6; }

@@ -1,6 +1,6 @@
 # comparadorLuz
 
-Comparador de tarifas de luz (2.0TD, 3 periodos) y gas (RL.2) para pequeño consumidor.
+Comparador de tarifas de luz (2.0TD, 3 periodos) y gas (RL.2) para pequeño consumidor, en español y chino (`?lang=zh`).
 
 - **Tu tarifa actual**: introduce tu potencia, consumo por periodo, días y los precios de tu contrato; calcula tu factura con impuestos (impuesto eléctrico, alquiler de contador, bono social e IVA) y cuánto ahorrarías con cada oferta. Se guarda en el navegador.
 - **Ofertas de la semana**: PVPC, ofertas de precio único y de 3 periodos, y gas con la TUR. Se muestran las grandes compañías (Iberdrola, Endesa, Naturgy, Repsol, TotalEnergies) y las 5 ofertas más baratas de cualquier compañía.

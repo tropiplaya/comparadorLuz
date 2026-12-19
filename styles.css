@@ -134,7 +134,7 @@ th:first-child, td:first-child { text-align: left; }
 .save { color: var(--best-text); }
 .lose { color: var(--worse); }
 
-.offers td:nth-child(2) { white-space: normal; min-width: 12rem; text-align: left; }
+.offers td.offer { white-space: normal; min-width: 11rem; max-width: 18rem; text-align: left; }
 .offers tr.highlight td { background: var(--best); }
 
 .badge {

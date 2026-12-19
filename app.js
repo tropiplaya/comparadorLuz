@@ -4,7 +4,6 @@ import {
   POWER_PERIODS,
   annualToDaily,
   billFor,
-  compare,
   gasBillFor,
   sanitizeState,
   tariffFromOffer,
@@ -13,7 +12,6 @@ import {
 
 const STORE_KEY = 'comparador-luz:v2';
 const GAS_KEY = 'comparador-luz:gas-kwh';
-const MAX_TARIFFS = 12;
 const GAS_VAT_PCT = 21;
 const RL2_RANGE = [5000, 15000];
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
@@ -59,7 +57,7 @@ function bindInputs() {
       if (i === undefined) state.usage[key] = v;
       else state.usage[key][Number(i)] = v;
       save();
-      renderResults();
+      renderCurrentBill();
       renderOffers();
     });
   });
@@ -69,7 +67,7 @@ function bindInputs() {
     input.addEventListener('input', () => {
       state.taxes[key] = toNumber(input.value);
       save();
-      renderResults();
+      renderCurrentBill();
       renderOffers();
     });
   });
@@ -89,102 +87,63 @@ const RESULT_ROWS = [
   ['vat', 'IVA'],
 ];
 
-function renderTable() {
-  const table = document.getElementById('compare');
-  table.replaceChildren();
+function current() {
+  return state.tariffs[state.currentIndex] ?? state.tariffs[0];
+}
 
-  const headRow = h('tr', {}, h('th', { text: 'Concepto' }));
-  state.tariffs.forEach((t, ti) => {
-    const name = h('input', {
-      type: 'text',
-      value: t.name,
-      'aria-label': `Nombre de la tarifa ${ti + 1}`,
+function currentBill() {
+  return billFor(current(), state.usage, state.taxes);
+}
+
+function renderCurrentInputs() {
+  const t = current();
+  const name = document.getElementById('current-name');
+  name.value = t.name;
+  name.oninput = () => {
+    t.name = name.value.slice(0, 60);
+    save();
+  };
+  const box = document.getElementById('current-prices');
+  box.replaceChildren(...ROWS.map((row) => h('label', {},
+    h('span', {}, row.label, h('span', { class: 'badge', text: row.unit })),
+    h('input', {
+      type: 'number',
+      step: '0.000001',
+      min: '0',
+      value: t[row.kind][row.i],
+      'data-price': `${row.kind}-${row.i}`,
       oninput: (e) => {
-        t.name = e.target.value.slice(0, 60);
+        t[row.kind][row.i] = toNumber(e.target.value);
         save();
+        renderCurrentBill();
+        renderOffers();
       },
-    });
-    const radio = h('input', {
-      type: 'radio',
-      name: 'current',
-      checked: ti === state.currentIndex,
-      onchange: () => {
-        state.currentIndex = ti;
-        save();
-        renderResults();
-      },
-    });
-    const remove = state.tariffs.length > 1
-      ? h('button', {
-          type: 'button',
-          class: 'small',
-          'aria-label': `Quitar ${t.name}`,
-          text: '✕',
-          onclick: () => {
-            state.tariffs.splice(ti, 1);
-            if (state.currentIndex === ti) state.currentIndex = 0;
-            else if (state.currentIndex > ti) state.currentIndex -= 1;
-            save();
-            renderTable();
-          },
-        })
-      : null;
-    headRow.append(h('th', {}, name, h('div', { class: 'head-tools' }, h('label', {}, radio, 'actual'), remove)));
-  });
-
-  const tbody = h('tbody');
-  for (const row of ROWS) {
-    const tr = h('tr', {}, h('td', {}, row.label, h('span', { class: 'badge', text: row.unit })));
-    state.tariffs.forEach((t) => {
-      tr.append(h('td', {}, h('input', {
-        type: 'number',
-        step: '0.000001',
-        min: '0',
-        value: t[row.kind][row.i],
-        'aria-label': `${row.label} ${t.name}`,
-        oninput: (e) => {
-          t[row.kind][row.i] = toNumber(e.target.value);
-          save();
-          renderResults();
-        },
-      })));
-    });
-    tbody.append(tr);
-  }
-
-  const tfoot = h('tfoot', { id: 'results' });
-  table.append(h('thead', {}, headRow), tbody, tfoot);
-  renderResults();
+    }))));
+  renderCurrentBill();
 }
 
-function renderResults() {
-  const tfoot = document.getElementById('results');
-  if (!tfoot) return;
-  const res = compare(state);
-  tfoot.replaceChildren();
-  for (const [key, label] of RESULT_ROWS) {
-    if (key === 'socialBonus' && !toNumber(state.taxes.socialBonusPerDay)) continue;
-    tfoot.append(h('tr', {}, h('td', { text: label }), ...res.map((r) => h('td', { text: eur.format(r[key]) }))));
-  }
-  tfoot.append(h('tr', { class: 'total' }, h('td', { text: `Total ${state.usage.days} días` }),
-    ...res.map((r) => h('td', { class: r.cheapest ? 'best' : '', text: eur.format(r.total) }))));
-  tfoot.append(h('tr', {}, h('td', { text: 'Frente a tu tarifa actual' }),
-    ...res.map((r, i) => {
-      if (i === state.currentIndex) return h('td', { class: 'muted', text: '—' });
-      const yearly = r.diff * (365 / Math.max(1, toNumber(state.usage.days)));
-      const cls = r.diff < 0 ? 'save' : r.diff > 0 ? 'lose' : '';
-      const sign = r.diff > 0 ? '+' : '';
-      return h('td', { class: cls }, `${sign}${eur.format(r.diff)}`, h('br'), h('small', { text: `${sign}${eur.format(yearly)}/año` }));
-    })));
-  document.getElementById('add-tariff').disabled = state.tariffs.length >= MAX_TARIFFS;
+function renderCurrentBill() {
+  const table = document.getElementById('current-bill');
+  const b = currentBill();
+  const rows = RESULT_ROWS
+    .filter(([key]) => key !== 'socialBonus' || toNumber(state.taxes.socialBonusPerDay))
+    .map(([key, label]) => h('tr', {}, h('td', { text: label }), h('td', { text: eur.format(b[key]) })));
+  const yearly = b.total * (365 / Math.max(1, toNumber(state.usage.days)));
+  table.replaceChildren(h('tbody', {}, ...rows,
+    h('tr', { class: 'total' }, h('td', { text: `Total ${state.usage.days} días` }), h('td', { id: 'current-total', text: eur.format(b.total) })),
+    h('tr', {}, h('td', { class: 'muted', text: 'Equivale al año' }), h('td', { class: 'muted', text: eur.format(yearly) }))));
 }
 
-function addTariff(tariff) {
-  if (state.tariffs.length >= MAX_TARIFFS) return;
-  state.tariffs.push(tariff);
+function adopt(offer, name) {
+  const t = current();
+  const from = tariffFromOffer(offer);
+  t.name = (name ?? `${shortCompany(offer.company)} · ${offer.name.trim()}`).slice(0, 60);
+  t.power = from.power;
+  t.energy = from.energy;
   save();
-  renderTable();
-  document.getElementById('compare').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  renderCurrentInputs();
+  renderOffers();
+  document.getElementById('current-name').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function badges(o) {
@@ -209,6 +168,14 @@ function shortCompany(name) {
   return short === short.toUpperCase() ? short.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : short;
 }
 
+function diffSpan(bill) {
+  const diff = bill - currentBill().total;
+  if (Math.abs(diff) < 0.005) return null;
+  const yearly = diff * (365 / Math.max(1, toNumber(state.usage.days)));
+  const sign = diff > 0 ? '+' : '';
+  return h('small', { class: diff < 0 ? 'save' : 'lose', text: `${sign}${eur.format(diff)} · ${sign}${eur.format(yearly)}/año` });
+}
+
 function renderElectricityTable(id, list) {
   const table = document.getElementById(id);
   table.replaceChildren();
@@ -220,9 +187,8 @@ function renderElectricityTable(id, list) {
     .map((o) => ({ o, bill: periodBill(o) }))
     .sort((a, b) => Number(Boolean(a.o.prices.approx)) - Number(Boolean(b.o.prices.approx)) || a.bill - b.bill);
   table.append(h('thead', {}, h('tr', {},
-    h('th', { text: 'Compañía' }),
     h('th', { text: 'Oferta' }),
-    h('th', { text: `Tu factura (${state.usage.days} d)` }),
+    h('th', {}, `Tu factura (${state.usage.days} d)`, h('br'), h('small', { class: 'muted', text: 'frente a la tuya' })),
     h('th', { text: 'Año (perfil CNMC)' }),
     h('th', { text: 'Potencia P1/P2' }),
     h('th', { text: 'Energía P1/P2/P3' }),
@@ -230,13 +196,12 @@ function renderElectricityTable(id, list) {
   const tbody = h('tbody');
   rows.forEach(({ o, bill }, idx) => {
     tbody.append(h('tr', { class: idx === 0 && !o.prices.approx ? 'highlight' : '' },
-      h('td', {}, shortCompany(o.company), o.big ? null : h('span', { class: 'badge', text: 'barata' })),
-      h('td', {}, o.name, ...badges(o)),
-      h('td', { text: eur.format(bill) }),
+      h('td', { class: 'offer' }, h('strong', { text: shortCompany(o.company) }), o.big ? null : h('span', { class: 'badge', text: 'barata' }), h('br'), o.name, ...badges(o)),
+      h('td', {}, h('strong', { text: eur.format(bill) }), h('br'), diffSpan(bill) ?? h('small', { class: 'muted', text: '= la tuya' })),
       h('td', { text: eur.format(o.annual) }),
       h('td', { text: o.prices.power.map((v) => num(4).format(v)).join(' / ') }),
       h('td', { text: o.prices.singlePrice ? num(4).format(o.prices.energy[0]) : o.prices.energy.map((v) => num(4).format(v)).join(' / ') }),
-      h('td', {}, h('button', { type: 'button', class: 'small', text: '+ Comparar', onclick: () => addTariff(tariffFromOffer(o)) })),
+      h('td', {}, h('button', { type: 'button', class: 'small', text: 'Es la mía', onclick: () => adopt(o) })),
     ));
   });
   table.append(tbody);
@@ -248,10 +213,10 @@ function renderPvpc(pvpc) {
   if (!pvpc?.prices) return;
   box.append(h('div', { class: 'pvpc' },
     h('div', {}, h('strong', { text: 'PVPC (tarifa regulada)' }), h('br'), h('span', { class: 'muted', text: pvpc.name })),
-    h('div', {}, 'Tu factura: ', h('strong', { text: eur.format(periodBill(pvpc)) })),
+    h('div', {}, 'Tu factura: ', h('strong', { text: eur.format(periodBill(pvpc)) }), ' ', diffSpan(periodBill(pvpc))),
     h('div', {}, 'Año (perfil CNMC): ', h('strong', { text: eur.format(pvpc.annual) })),
     h('div', { class: 'muted', text: `Energía media estimada P1/P2/P3: ${pvpc.prices.energy.map((v) => num(4).format(v)).join(' / ')} €/kWh` }),
-    h('button', { type: 'button', class: 'small', text: '+ Comparar', onclick: () => addTariff({ ...tariffFromOffer(pvpc), name: 'PVPC (estimado)' }) }),
+    h('button', { type: 'button', class: 'small', text: 'Es la mía', onclick: () => adopt(pvpc, 'PVPC (estimado)') }),
   ));
 }
 
@@ -270,7 +235,6 @@ function renderGas() {
   const list = [g.tur, ...g.offers].filter((o) => o?.prices);
   const rows = list.map((o) => ({ o, bill: gasBillFor(o.prices, kwh, GAS_VAT_PCT).total })).sort((a, b) => a.bill - b.bill);
   table.append(h('thead', {}, h('tr', {},
-    h('th', { text: 'Compañía' }),
     h('th', { text: 'Oferta' }),
     h('th', { text: 'Tu coste anual' }),
     h('th', { text: 'Al mes' }),
@@ -280,8 +244,7 @@ function renderGas() {
   rows.forEach(({ o, bill }, idx) => {
     const isTur = o === g.tur;
     tbody.append(h('tr', { class: idx === 0 ? 'highlight' : '' },
-      h('td', {}, isTur ? 'Tarifa regulada' : shortCompany(o.company), !isTur && !o.big ? h('span', { class: 'badge', text: 'barata' }) : null),
-      h('td', {}, isTur ? 'TUR (último recurso)' : o.name, ...badges(o)),
+      h('td', { class: 'offer' }, h('strong', { text: isTur ? 'Tarifa regulada' : shortCompany(o.company) }), !isTur && !o.big ? h('span', { class: 'badge', text: 'barata' }) : null, h('br'), isTur ? 'TUR (último recurso)' : o.name, ...badges(o)),
       h('td', { text: eur.format(bill) }),
       h('td', { text: eur.format(bill / 12) }),
       h('td', { text: num(2).format(o.prices.fixedPerYear) }),
@@ -344,10 +307,6 @@ function initUtilities() {
   });
 }
 
-document.getElementById('add-tariff').addEventListener('click', () => {
-  addTariff({ name: `Tarifa ${state.tariffs.length + 1}`, power: [0, 0], energy: [0, 0, 0] });
-});
-
 document.getElementById('reset').addEventListener('click', () => {
   state = structuredClone(DEFAULT_STATE);
   save();
@@ -358,12 +317,12 @@ document.getElementById('reset').addEventListener('click', () => {
   document.querySelectorAll('[data-tax]').forEach((input) => {
     input.value = state.taxes[input.dataset.tax];
   });
-  renderTable();
+  renderCurrentInputs();
   renderOffers();
 });
 
 bindInputs();
 initGas();
 initUtilities();
-renderTable();
+renderCurrentInputs();
 loadOffers();

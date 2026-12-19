@@ -54,9 +54,11 @@
     </div>
     <p class="muted">Copia los precios de tu factura o de tu contrato, sin impuestos: potencia en €/kW·día y energía en €/kWh. Si tu tarifa aparece abajo, pulsa «Es la mía».</p>
     <div class="current">
-      <label class="inline">Nombre <input type="text" id="current-name"></label>
-      <div class="grid" id="current-prices"></div>
-      <div class="scroll"><table class="compare" id="current-bill"></table></div>
+      <div class="current-form">
+        <label class="inline name-field">Nombre <input type="text" id="current-name"></label>
+        <div class="price-groups" id="current-prices"></div>
+      </div>
+      <table class="bill" id="current-bill"></table>
     </div>
   </section>
 

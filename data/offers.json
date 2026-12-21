@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T18:31:15.556Z",
+  "updatedAt": "2026-12-21T13:49:52.230Z",
   "source": "CNMC comparador de ofertas (comparador.cnmc.gob.es)",
   "postalCode": "28001",
   "electricityProfile": {
@@ -22,7 +22,7 @@
     "pvpc": {
       "id": 100,
       "company": "Comercializadora de referencia",
-      "name": "PVPC 18/12/2026 - 18/12/2027",
+      "name": "PVPC 20/12/2026 - 20/12/2027",
       "type": "COR",
       "annual": 1894.35,
       "annualSecondYear": 1882.89,
@@ -244,6 +244,31 @@
           ],
           "singlePrice": true
         }
+      },
+      {
+        "id": 6676,
+        "company": "NATURGY CLIENTES, S.A.U.",
+        "name": "Plan Fijo Luz 24h",
+        "type": "TE",
+        "annual": 1810.79,
+        "annualSecondYear": 1810.79,
+        "permanence": true,
+        "extras": false,
+        "green": false,
+        "big": true,
+        "prices": {
+          "approx": false,
+          "power": [
+            0.122978,
+            0.043965
+          ],
+          "energy": [
+            0.191994,
+            0.191994,
+            0.191994
+          ],
+          "singlePrice": true
+        }
       }
     ],
     "periods": [
@@ -423,7 +448,7 @@
         }
       }
     ],
-    "count": 73
+    "count": 74
   },
   "gas": {
     "tur": {
@@ -457,22 +482,6 @@
         "prices": {
           "perKwh": 0.083156,
           "fixedPerYear": 107.5
-        }
-      },
-      {
-        "id": 4644,
-        "company": "ADELFAS ENERGIA SL",
-        "name": "Gas a precio de coste RL.2",
-        "type": "TE",
-        "annual": 960.72,
-        "annualSecondYear": 960.72,
-        "permanence": false,
-        "extras": false,
-        "green": false,
-        "big": false,
-        "prices": {
-          "perKwh": 0.07461,
-          "fixedPerYear": 178.38
         }
       },
       {
@@ -652,6 +661,6 @@
         }
       }
     ],
-    "count": 66
+    "count": 65
   }
 }

@@ -6,6 +6,7 @@ import {
   billFor,
   gasBillFor,
   sanitizeState,
+  shortCompany,
   tariffFromOffer,
   toNumber,
 } from './calc.js';
@@ -178,15 +179,6 @@ function fmtPrices(values) {
 
 function periodBill(o) {
   return billFor({ power: o.prices.power, energy: o.prices.energy }, state.usage, state.taxes).total;
-}
-
-function shortCompany(name) {
-  const base = name.split(/[,(]/)[0]
-    .replace(/\b(COMERCIALIZADORA( DE ELECTRICIDAD Y GAS)?|CLIENTES|ENERG[IÍ]A S\.?A\.?U?\.?|S\.?A\.?U?\.?|S\.?L\.?U?\.?|UNIPERSONAL|ESPAÑA)\b\.?/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const short = base || name;
-  return short === short.toUpperCase() ? short.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : short;
 }
 
 function diffSpan(bill) {

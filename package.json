@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test calc.test.js",
+    "test": "node --test",
+    "render-static": "node scripts/render-static.mjs",
     "update-offers": "node scripts/update-offers.mjs"
   }
 }

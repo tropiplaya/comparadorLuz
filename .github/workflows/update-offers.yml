@@ -23,11 +23,13 @@ jobs:
           node-version: 24
       - name: Fetch offers from CNMC
         run: node scripts/update-offers.mjs
+      - name: Render static pages
+        run: node scripts/render-static.mjs
       - name: Test
-        run: node --test calc.test.js
+        run: node --test
       - name: Commit data
         run: |
-          git add data/offers.json
+          git add data/offers.json ofertas.html sitemap.xml llms.txt
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0

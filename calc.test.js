@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_STATE, annualToDaily, billFor, compare, sanitizeState, toNumber } from './calc.js';
+import { DEFAULT_STATE, SOCIAL_DISCOUNT, SOCIAL_LIMITS, annualToDaily, billFor, compare, sanitizeState, socialDiscountExpired, toNumber } from './calc.js';
 
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -103,4 +103,63 @@ test('reproduces the CNMC annual estimate from the derived offer prices', async 
     const meterAndFixed = o.annual - b.total;
     assert.ok(meterAndFixed > -1 && meterAndFixed < 60, `${o.name}: ${o.annual} vs ${b.total.toFixed(2)}`);
   }
+});
+
+const pvpc = { power: [0.084419, 0.001982], energy: [0.289158, 0.210046, 0.170962] };
+const taxes = { ieePct: 5.11269632, vatPct: 21, meterPerDay: 0.02663, socialBonusPerDay: 0 };
+const social = (over) => ({ enabled: true, pct: 42.5, limitKwhYear: 1587, ...over });
+
+test('social discount is zero when disabled or missing', () => {
+  const usage = { kw: [4.5, 4.5], kwh: [100, 80, 90], days: 30 };
+  const plain = billFor(pvpc, usage, taxes);
+  assert.equal(plain.socialDiscount, 0);
+  const off = billFor(pvpc, usage, taxes, social({ enabled: false }));
+  close(off.total, plain.total);
+});
+
+test('social discount covers power and all energy below the prorated limit', () => {
+  const usage = { kw: [4.5, 4.5], kwh: [40, 30, 30], days: 30 };
+  const plain = billFor(pvpc, usage, taxes);
+  const b = billFor(pvpc, usage, taxes, social());
+  close(b.socialDiscount, 0.425 * (plain.power + plain.energy));
+  close(b.iee, (plain.power + plain.energy - b.socialDiscount) * 5.11269632 / 100);
+  close(b.vat, (plain.power + plain.energy - b.socialDiscount + b.iee + b.meter) * 0.21);
+  close(b.total, plain.power + plain.energy - b.socialDiscount + b.iee + b.meter + b.vat);
+});
+
+test('social discount only covers energy up to the prorated limit', () => {
+  const usage = { kw: [4.5, 4.5], kwh: [181, 139, 171], days: 30 };
+  const plain = billFor(pvpc, usage, taxes);
+  const cap = 1587 * 30 / 365;
+  const b = billFor(pvpc, usage, taxes, social());
+  close(b.socialDiscount, 0.425 * (plain.power + plain.energy * cap / 491));
+  assert.ok(b.total < plain.total);
+});
+
+test('social discount uses the full power term even with no consumption', () => {
+  const usage = { kw: [4.5, 4.5], kwh: [0, 0, 0], days: 30 };
+  const b = billFor(pvpc, usage, taxes, social({ pct: 57.5 }));
+  close(b.socialDiscount, 0.575 * b.power);
+});
+
+test('sanitizes the social bonus settings', () => {
+  assert.deepEqual(sanitizeState(null).social, DEFAULT_STATE.social);
+  const s = sanitizeState({ social: { enabled: true, category: 'severe', household: 'h3', pct: 999, limitKwhYear: -5 } });
+  assert.equal(s.social.enabled, true);
+  assert.equal(s.social.category, 'severe');
+  assert.equal(s.social.household, 'h3');
+  assert.equal(s.social.pct, 100);
+  assert.equal(s.social.limitKwhYear, 0);
+  const bad = sanitizeState({ social: { enabled: 'yes', category: 'x', household: 'zz' } });
+  assert.equal(bad.social.enabled, false);
+  assert.equal(bad.social.category, 'vulnerable');
+  assert.equal(bad.social.household, 'h1');
+});
+
+test('social limits and validity date are consistent', () => {
+  assert.deepEqual(SOCIAL_LIMITS.map((l) => l.kwhYear), [1587, 2222, 2698, 4761]);
+  assert.equal(DEFAULT_STATE.social.limitKwhYear, SOCIAL_LIMITS[0].kwhYear);
+  assert.equal(DEFAULT_STATE.social.pct, SOCIAL_DISCOUNT.pct.vulnerable);
+  assert.equal(socialDiscountExpired(new Date('2027-01-31T12:00:00Z')), false);
+  assert.equal(socialDiscountExpired(new Date('2027-02-01T12:00:00Z')), true);
 });

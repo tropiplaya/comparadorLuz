@@ -1,6 +1,25 @@
 export const POWER_PERIODS = ['P1', 'P2'];
 export const ENERGY_PERIODS = ['P1', 'P2', 'P3'];
 
+export const SOCIAL_DISCOUNT = {
+  validUntil: '2027-01-31',
+  pct: { vulnerable: 42.5, severe: 57.5 },
+  ordinaryPct: { vulnerable: 35, severe: 50 },
+};
+
+export const SOCIAL_CATEGORIES = ['vulnerable', 'severe'];
+
+export const SOCIAL_LIMITS = [
+  { id: 'h1', kwhYear: 1587 },
+  { id: 'h2', kwhYear: 2222 },
+  { id: 'h3', kwhYear: 2698 },
+  { id: 'h4', kwhYear: 4761 },
+];
+
+export function socialDiscountExpired(now = new Date()) {
+  return now.toISOString().slice(0, 10) > SOCIAL_DISCOUNT.validUntil;
+}
+
 export const DEFAULT_STATE = {
   usage: {
     kw: [4.5, 4.5],
@@ -12,6 +31,13 @@ export const DEFAULT_STATE = {
     vatPct: 21,
     meterPerDay: 0.02663,
     socialBonusPerDay: 0,
+  },
+  social: {
+    enabled: false,
+    category: 'vulnerable',
+    household: 'h1',
+    pct: 42.5,
+    limitKwhYear: 1587,
   },
   currentIndex: 0,
   tariffs: [
@@ -33,16 +59,25 @@ function sumProduct(a, b) {
   return a.reduce((acc, v, i) => acc + toNumber(v) * toNumber(b[i]), 0);
 }
 
-export function billFor(tariff, usage, taxes) {
+function socialDiscountAmount(power, energy, usage, days, social) {
+  if (!social?.enabled) return 0;
+  const kwh = usage.kwh.reduce((acc, v) => acc + toNumber(v), 0);
+  const cap = Math.max(0, toNumber(social.limitKwhYear)) * days / 365;
+  const share = kwh > 0 ? Math.min(1, cap / kwh) : 1;
+  return Math.min(100, Math.max(0, toNumber(social.pct))) / 100 * (power + energy * share);
+}
+
+export function billFor(tariff, usage, taxes, social = null) {
   const days = Math.max(0, toNumber(usage.days));
   const power = sumProduct(usage.kw, tariff.power) * days;
   const energy = sumProduct(usage.kwh, tariff.energy);
+  const socialDiscount = socialDiscountAmount(power, energy, usage, days, social);
   const socialBonus = toNumber(taxes.socialBonusPerDay) * days;
-  const iee = (power + energy + socialBonus) * toNumber(taxes.ieePct) / 100;
+  const iee = (power + energy - socialDiscount + socialBonus) * toNumber(taxes.ieePct) / 100;
   const meter = toNumber(taxes.meterPerDay) * days;
-  const taxable = power + energy + socialBonus + iee + meter;
+  const taxable = power + energy - socialDiscount + socialBonus + iee + meter;
   const vat = taxable * toNumber(taxes.vatPct) / 100;
-  return { power, energy, socialBonus, iee, meter, vat, total: taxable + vat };
+  return { power, energy, socialDiscount, socialBonus, iee, meter, vat, total: taxable + vat };
 }
 
 export function compare(state) {
@@ -80,6 +115,8 @@ export function sanitizeState(raw) {
         energy: numArray(t?.energy, ENERGY_PERIODS.length, [0, 0, 0]),
       }))
     : structuredClone(d.tariffs);
+  const social = raw.social ?? {};
+  const clamp = (v, lo, hi, f) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : f);
   const currentIndex = Number.isInteger(raw.currentIndex) && raw.currentIndex >= 0 && raw.currentIndex < tariffs.length ? raw.currentIndex : 0;
   return {
     usage: {
@@ -92,6 +129,13 @@ export function sanitizeState(raw) {
       vatPct: num(taxes.vatPct, d.taxes.vatPct),
       meterPerDay: num(taxes.meterPerDay, d.taxes.meterPerDay),
       socialBonusPerDay: num(taxes.socialBonusPerDay, d.taxes.socialBonusPerDay),
+    },
+    social: {
+      enabled: social.enabled === true,
+      category: SOCIAL_CATEGORIES.includes(social.category) ? social.category : d.social.category,
+      household: SOCIAL_LIMITS.some((l) => l.id === social.household) ? social.household : d.social.household,
+      pct: clamp(social.pct, 0, 100, d.social.pct),
+      limitKwhYear: clamp(social.limitKwhYear, 0, 100000, d.social.limitKwhYear),
     },
     currentIndex,
     tariffs,

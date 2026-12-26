@@ -2,11 +2,15 @@ import {
   DEFAULT_STATE,
   ENERGY_PERIODS,
   POWER_PERIODS,
+  SOCIAL_CATEGORIES,
+  SOCIAL_DISCOUNT,
+  SOCIAL_LIMITS,
   annualToDaily,
   billFor,
   gasBillFor,
   sanitizeState,
   shortCompany,
+  socialDiscountExpired,
   tariffFromOffer,
   toNumber,
 } from './calc.js';
@@ -232,18 +236,90 @@ function renderElectricityTable(id, list) {
   table.append(tbody);
 }
 
+function pvpcFigures(pvpc) {
+  const tariff = { power: pvpc.prices.power, energy: pvpc.prices.energy };
+  const bill = billFor(tariff, state.usage, state.taxes, state.social);
+  const days = Math.max(1, toNumber(state.usage.days));
+  const yearly = state.social.enabled
+    ? { label: t('social.yearWith'), value: bill.total * 365 / days }
+    : { label: t('pvpc.year'), value: pvpc.annual };
+  return { bill, yearly };
+}
+
+function socialPanel(refresh) {
+  const s = state.social;
+  const update = (patch) => {
+    Object.assign(s, patch);
+    save();
+    refresh();
+  };
+  const pctInput = h('input', { type: 'number', step: '0.1', min: '0', max: '100', value: s.pct,
+    oninput: (e) => update({ pct: Math.min(100, Math.max(0, toNumber(e.target.value))) }) });
+  const limitInput = h('input', { type: 'number', step: '1', min: '0', value: s.limitKwhYear,
+    oninput: (e) => update({ limitKwhYear: Math.max(0, toNumber(e.target.value)) }) });
+  const category = h('select', {
+    onchange: (e) => {
+      const pct = SOCIAL_DISCOUNT.pct[e.target.value];
+      pctInput.value = pct;
+      update({ category: e.target.value, pct });
+    },
+  }, ...SOCIAL_CATEGORIES.map((c) => h('option', { value: c, selected: c === s.category, text: t(`social.${c}`) })));
+  const household = h('select', {
+    onchange: (e) => {
+      const limit = SOCIAL_LIMITS.find((l) => l.id === e.target.value).kwhYear;
+      limitInput.value = limit;
+      update({ household: e.target.value, limitKwhYear: limit });
+    },
+  }, ...SOCIAL_LIMITS.map((l) => h('option', { value: l.id, selected: l.id === s.household, text: t(`social.${l.id}`, { kwh: num(0).format(l.kwhYear) }) })));
+  const until = new Date(`${SOCIAL_DISCOUNT.validUntil}T12:00:00Z`).toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+  const expired = socialDiscountExpired();
+  const pctFmt = (v) => new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits: 1 }).format(v);
+  return h('div', { class: 'social-panel' },
+    h('label', {}, h('span', { text: t('social.category') }), category),
+    h('label', {}, h('span', { text: t('social.pct') }), pctInput),
+    h('label', {}, h('span', { text: t('social.household') }), household),
+    h('label', {}, h('span', { text: t('social.limit') }), limitInput),
+    h('p', { class: expired ? 'warn social-note' : 'muted social-note', text: t(expired ? 'social.expired' : 'social.validity', { date: until, v: pctFmt(SOCIAL_DISCOUNT.pct.vulnerable), s: pctFmt(SOCIAL_DISCOUNT.pct.severe), ov: pctFmt(SOCIAL_DISCOUNT.ordinaryPct.vulnerable), os: pctFmt(SOCIAL_DISCOUNT.ordinaryPct.severe) }) }),
+    h('p', { class: 'muted social-note', text: t('social.note') }));
+}
+
 function renderPvpc(pvpc) {
   const box = document.getElementById('pvpc-card');
   box.replaceChildren();
   if (!pvpc?.prices) return;
-  const bill = periodBill(pvpc);
+  const billLabel = h('span', { class: 'label' });
+  const billAmount = h('span', { class: 'amount' });
+  const billExtra = h('span');
+  const yearLabel = h('span', { class: 'label' });
+  const yearAmount = h('span', { class: 'amount' });
+  const panelSlot = h('div', { class: 'social-slot' });
+  const refresh = () => {
+    const { bill, yearly } = pvpcFigures(pvpc);
+    billLabel.textContent = t('col.bill', { days: state.usage.days });
+    billAmount.textContent = eur.format(bill.total);
+    billExtra.replaceChildren(
+      diffSpan(bill.total) ?? h('small', { class: 'muted', text: t('diff.equal') }),
+      state.social.enabled ? h('small', { class: 'save', text: t('social.discount', { v: eur.format(bill.socialDiscount) }) }) : '');
+    yearLabel.textContent = yearly.label;
+    yearAmount.textContent = eur.format(yearly.value);
+  };
+  const toggle = h('input', { type: 'checkbox', id: 'social-toggle', checked: state.social.enabled,
+    onchange: (e) => {
+      state.social.enabled = e.target.checked;
+      save();
+      panelSlot.replaceChildren(state.social.enabled ? socialPanel(refresh) : '');
+      refresh();
+    } });
+  if (state.social.enabled) panelSlot.append(socialPanel(refresh));
   box.append(h('div', { class: 'pvpc' },
     h('div', { class: 'pvpc-title' }, h('div', { class: 'company', text: t('pvpc.title') }), h('div', { class: 'muted', text: pvpc.name })),
-    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: t('col.bill', { days: state.usage.days }) }), h('span', { class: 'amount', text: eur.format(bill) }), diffSpan(bill) ?? h('small', { class: 'muted', text: t('diff.equal') })),
-    h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: t('pvpc.year') }), h('span', { class: 'amount', text: eur.format(pvpc.annual) })),
+    h('div', { class: 'pvpc-figure' }, billLabel, billAmount, billExtra),
+    h('div', { class: 'pvpc-figure' }, yearLabel, yearAmount),
     h('div', { class: 'pvpc-figure' }, h('span', { class: 'label', text: t('pvpc.energy') }), h('span', { text: `${fmtPrices(pvpc.prices.energy)} €/kWh` })),
     h('button', { type: 'button', class: 'small', text: t('btn.mine'), onclick: () => adopt(pvpc, t('pvpc.adoptName')) }),
+    h('div', { class: 'social' }, h('label', { class: 'social-toggle', for: 'social-toggle' }, toggle, h('span', { text: t('social.toggle') })), panelSlot),
   ));
+  refresh();
 }
 
 function gasKwh() {

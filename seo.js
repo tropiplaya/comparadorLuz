@@ -1,4 +1,4 @@
-import { shortCompany } from './calc.js';
+import { SOCIAL_DISCOUNT, shortCompany } from './calc.js';
 
 export const SITE_URL = 'https://tropiplaya.github.io/comparadorLuz/';
 export const OFFERS_PATH = 'ofertas.html';
@@ -84,6 +84,11 @@ export function faq(data) {
       a: `Para un consumo de ${int.format(data.gasProfile.kwhYear)} kWh al año (tarifa ${data.gasProfile.tariff}): ${verdict}`,
     });
   }
+  const until = longDate(`${SOCIAL_DISCOUNT.validUntil}T12:00:00Z`);
+  items.push({
+    q: '¿Puedo tener el bono social con cualquier tarifa de luz?',
+    a: `No. El bono social eléctrico solo se aplica con el PVPC, la tarifa regulada que venden las comercializadoras de referencia; si te cambias al mercado libre, lo pierdes. Hasta el ${until} descuenta un ${SOCIAL_DISCOUNT.pct.vulnerable.toLocaleString('es-ES')} % a los consumidores vulnerables y un ${SOCIAL_DISCOUNT.pct.severe.toLocaleString('es-ES')} % a los vulnerables severos, sobre toda la potencia y sobre la energía hasta un límite anual que depende del hogar. La calculadora permite activarlo en la tarjeta del PVPC.`,
+  });
   items.push(
     {
       q: '¿Cada cuánto se actualizan estas ofertas?',

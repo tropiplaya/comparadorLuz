@@ -205,6 +205,13 @@ a { color: var(--accent); }
 .pvpc-figure { display: grid; gap: 0.1rem; }
 .pvpc-figure .label { font-size: 0.75rem; color: var(--muted); }
 .pvpc-figure .amount { font-weight: 700; font-size: 1.1rem; }
+.pvpc-figure small { display: block; }
+.pvpc .social { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 0.6rem; }
+.social-toggle { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; cursor: pointer; }
+.social-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem 1rem; margin-top: 0.6rem; }
+.social-panel label { display: grid; gap: 0.2rem; font-size: 0.85rem; }
+.social-panel select, .social-panel input { width: 100%; }
+.social-note { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; }
 
 .only-sm { display: none; }
 

@@ -1,6 +1,6 @@
 # Comparador de luz y gas
 
-> Comparador gratuito de tarifas de luz (2.0TD) y gas (RL.2) para hogares en España. Las ofertas se descargan cada lunes del comparador oficial de la CNMC; los precios unitarios (€/kW·día y €/kWh) se deducen de sus importes. Última actualización: 19 de diciembre de 2026.
+> Comparador gratuito de tarifas de luz (2.0TD) y gas (RL.2) para hogares en España. Las ofertas se descargan cada lunes del comparador oficial de la CNMC; los precios unitarios (€/kW·día y €/kWh) se deducen de sus importes. Última actualización: 21 de diciembre de 2026.
 
 ## Páginas
 

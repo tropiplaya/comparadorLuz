@@ -5,7 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Comparador de luz y gas</title>
   <meta name="description" content="Compara tu tarifa de luz con PVPC y las ofertas de las grandes compañías, actualizadas cada semana. También gas.">
+  <link rel="canonical" href="https://tropiplaya.github.io/comparadorLuz/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Comparador de luz y gas">
+  <meta property="og:description" content="Compara tu tarifa de luz con PVPC y las ofertas de las grandes compañías, actualizadas cada semana. También gas.">
+  <meta property="og:url" content="https://tropiplaya.github.io/comparadorLuz/">
+  <meta property="og:locale" content="es_ES">
+  <link rel="alternate" type="application/json" href="data/offers.json" title="Ofertas semanales en JSON">
   <link rel="icon" href="logo.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Comparador de luz y gas",
+    "url": "https://tropiplaya.github.io/comparadorLuz/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["es-ES", "zh-Hans"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "description": "Calcula tu factura de luz con impuestos y el ahorro frente al PVPC y a las ofertas semanales de la CNMC para la tarifa 2.0TD. También gas RL.2.",
+    "isBasedOn": "https://comparador.cnmc.gob.es/"
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,6 +37,7 @@
     <button type="button" class="ghost lang-btn" id="lang-switch" data-i18n="lang.switch" data-i18n-aria="lang.switchAria">中文</button>
   </div>
   <p class="muted" id="data-info" data-i18n="header.loading">Cargando ofertas…</p>
+  <noscript><p><a href="ofertas.html">Ver las ofertas de esta semana en texto</a></p></noscript>
 </header>
 
 <main>
@@ -102,6 +125,7 @@
     <p class="links">
       <a href="https://comparador.cnmc.gob.es/" rel="noopener" data-i18n="tools.cnmc">Comparador CNMC</a>
       <a href="https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener" data-i18n="tools.ree">PVPC hoy (REE)</a>
+      <a href="ofertas.html" data-i18n="tools.weekly">Ofertas de la semana en texto</a>
     </p>
   </section>
 </main>

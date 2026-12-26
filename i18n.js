@@ -98,6 +98,7 @@ export const STRINGS = {
     'tools.periodsTwo': 'En tarifas de 2 periodos, punta = punta + llano.',
     'tools.cnmc': 'Comparador CNMC',
     'tools.ree': 'PVPC hoy (REE)',
+    'tools.weekly': 'Ofertas de la semana en texto',
     'footer': 'Ofertas obtenidas cada semana del comparador oficial de la CNMC. Los precios unitarios se deducen de los importes que publica la CNMC; compruébalos en la web de cada compañía antes de contratar.',
   },
   zh: {
@@ -194,6 +195,7 @@ export const STRINGS = {
     'tools.periodsTwo': '对于两时段电价，高峰 = 高峰 + 平段。',
     'tools.cnmc': 'CNMC 官方比较器',
     'tools.ree': '今日 PVPC 电价（REE）',
+    'tools.weekly': '本周套餐（纯文本版，西班牙语）',
     'footer': '套餐数据每周取自 CNMC 官方比较器。单价是根据 CNMC 公布的金额推算的，签约前请在各公司官网核实。',
   },
 };
